@@ -1,0 +1,44 @@
+{
+ "comparator": "rest of the ectodomain",
+ "ectodomain_range": [
+  20,
+  1370
+ ],
+ "plddt": {
+  "region_mean": 90.5,
+  "rest_mean": 88.3,
+  "region_median": 90.5,
+  "rest_median": 91.4,
+  "n_region": 44,
+  "n_rest": 1307,
+  "mannwhitney_p": 0.5187451445661665
+ },
+ "buried": {
+  "region_mean": 0.713,
+  "rest_mean": 0.767,
+  "region_median": 0.735,
+  "rest_median": 0.822,
+  "n_region": 44,
+  "n_rest": 1307,
+  "mannwhitney_p": 0.09855498115902729
+ },
+ "mean_plddt_region": 90.5,
+ "mean_plddt_rest_ectodomain": 88.3,
+ "mean_buried_region": 0.713,
+ "mean_buried_rest_ectodomain": 0.767,
+ "n_residues_region": 44,
+ "n_residues_rest_ectodomain": 1307,
+ "missense_variants_in_region": 49,
+ "clinvar_in_region": {
+  "none": 41,
+  "VUS": 7,
+  "conflicting": 1
+ },
+ "plp_missense_in_region": 0,
+ "plp_missense_in_region_ids": [],
+ "missense_variants_in_protein": 1862,
+ "clinvar_submitted_in_protein": 452,
+ "clinvar_submitted_in_region": 8,
+ "gnomad_missense_in_region": 47,
+ "max_gnomad_af_in_region": 7.809371990137878e-05
+}

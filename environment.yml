@@ -1,0 +1,19 @@
+# conda env create -f environment.yml   then   conda activate lrp6
+# conda-forge gives OpenMM with GPU (CUDA) support on Windows and Linux.
+name: lrp6
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy
+  - pandas
+  - scipy
+  - biopython
+  - gemmi
+  - requests
+  - pyyaml
+  - matplotlib
+  - openmm
+  - pdbfixer
+  - mdtraj
+  - pytest

@@ -1,0 +1,155 @@
+{
+ "variant": "NM_002336.3:c.845-1G>A",
+ "gnomad_id": "12-12184112-C-T",
+ "strand": "-",
+ "gnomad_dataset": "gnomad_r4",
+ "present_in_gnomad": false,
+ "any_variant_at_position": [],
+ "coverage": {
+  "exome": {
+   "bin_pos": 12184112,
+   "mean_depth": 32.0,
+   "median_depth": 30,
+   "fraction_over_20x": 0.97
+  },
+  "genome": {
+   "bin_pos": 12184112,
+   "mean_depth": 32.1,
+   "median_depth": 33,
+   "fraction_over_20x": 0.98
+  }
+ },
+ "window_bp": 8,
+ "variants_within_window": 11,
+ "nearest_variants": [
+  {
+   "variant_id": "12-12184111-G-C",
+   "distance_bp": 1,
+   "consequence": "missense_variant",
+   "exome_an": 1460450,
+   "genome_an": null
+  },
+  {
+   "variant_id": "12-12184110-G-C",
+   "distance_bp": 2,
+   "consequence": "splice_region_variant",
+   "exome_an": 1460610,
+   "genome_an": null
+  },
+  {
+   "variant_id": "12-12184114-G-A",
+   "distance_bp": 2,
+   "consequence": "splice_region_variant",
+   "exome_an": 1460236,
+   "genome_an": null
+  },
+  {
+   "variant_id": "12-12184109-T-C",
+   "distance_bp": 3,
+   "consequence": "missense_variant",
+   "exome_an": 1460858,
+   "genome_an": null
+  },
+  {
+   "variant_id": "12-12184115-T-C",
+   "distance_bp": 3,
+   "consequence": "splice_region_variant",
+   "exome_an": 1460336,
+   "genome_an": null
+  },
+  {
+   "variant_id": "12-12184108-G-T",
+   "distance_bp": 4,
+   "consequence": "missense_variant",
+   "exome_an": 1460884,
+   "genome_an": null
+  },
+  {
+   "variant_id": "12-12184116-C-A",
+   "distance_bp": 4,
+   "consequence": "splice_region_variant",
+   "exome_an": 1459920,
+   "genome_an": null
+  },
+  {
+   "variant_id": "12-12184117-A-G",
+   "distance_bp": 5,
+   "consequence": "splice_region_variant",
+   "exome_an": 1460196,
+   "genome_an": 152250
+  },
+  {
+   "variant_id": "12-12184106-T-A",
+   "distance_bp": 6,
+   "consequence": "missense_variant",
+   "exome_an": 1461022,
+   "genome_an": null
+  },
+  {
+   "variant_id": "12-12184105-T-C",
+   "distance_bp": 7,
+   "consequence": "missense_variant",
+   "exome_an": 1460978,
+   "genome_an": null
+  },
+  {
+   "variant_id": "12-12184120-T-C",
+   "distance_bp": 8,
+   "consequence": "intron_variant",
+   "exome_an": 1459690,
+   "genome_an": null
+  }
+ ],
+ "exome_an_min_within_window": 1459690,
+ "exome_an_max_within_window": 1461022,
+ "genome_an_within_window": [
+  152250
+ ],
+ "skipped_exon": 5,
+ "exon_lof_variants": [
+  {
+   "variant_id": "12-12183987-G-T",
+   "consequence": "stop_gained",
+   "ac": 1,
+   "an": 152100,
+   "af": 6.574621959237344e-06,
+   "flags": []
+  },
+  {
+   "variant_id": "12-12183991-G-GT",
+   "consequence": "frameshift_variant",
+   "ac": 1,
+   "an": 1461064,
+   "af": 6.844327147886745e-07,
+   "flags": []
+  },
+  {
+   "variant_id": "12-12184030-GCA-G",
+   "consequence": "frameshift_variant",
+   "ac": 1,
+   "an": 1460328,
+   "af": 6.847776663872774e-07,
+   "flags": []
+  },
+  {
+   "variant_id": "12-12184032-A-T",
+   "consequence": "stop_gained",
+   "ac": 0,
+   "an": 1460590,
+   "af": 0.0,
+   "flags": []
+  },
+  {
+   "variant_id": "12-12184039-T-TA",
+   "consequence": "frameshift_variant",
+   "ac": 1,
+   "an": 1461228,
+   "af": 6.843558979159994e-07,
+   "flags": []
+  }
+ ],
+ "exon_lof_count": 5,
+ "exon_lof_max_af": 6.574621959237344e-06,
+ "exon_lof_common_threshold": 0.001,
+ "exon_lof_common": false
+}

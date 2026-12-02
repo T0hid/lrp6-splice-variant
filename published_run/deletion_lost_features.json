@@ -1,0 +1,40 @@
+{
+ "domains_overlapping": [
+  {
+   "type": "Domain",
+   "name": "EGF-like 1",
+   "start": 282,
+   "end": 324,
+   "residues_in_deletion": 43,
+   "domain_length": 43,
+   "fraction_removed": 1.0
+  }
+ ],
+ "disulfides_entirely_lost": [
+  [
+   286,
+   297
+  ],
+  [
+   293,
+   308
+  ],
+  [
+   310,
+   323
+  ]
+ ],
+ "disulfides_broken_leaving_orphan_cys": [],
+ "orphan_cysteines": [],
+ "cysteines_removed": [
+  286,
+  293,
+  297,
+  308,
+  310,
+  323
+ ],
+ "n_cysteines_removed": 6,
+ "glyco_sites_removed": [],
+ "sequence_removed": "ATNPCGIDNGGCSHLCLMSPVKPFYQCACPTGVKLLENGKTCKD"
+}

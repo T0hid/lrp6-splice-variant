@@ -1,0 +1,13 @@
+# Tested with Python 3.13 and these versions (Nov 2026). Older recent versions should work.
+numpy>=2.0
+pandas>=2.2
+scipy>=1.13
+biopython>=1.84
+gemmi>=0.7
+requests>=2.31
+pyyaml>=6.0
+matplotlib>=3.9
+openmm>=8.1
+pdbfixer>=1.9
+mdtraj>=1.10
+pytest>=8.0

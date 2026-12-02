@@ -1,0 +1,10 @@
+partner,structures,structures_resolving_region,region_resolved,closest_approach_a,beyond_recorded_range,residues_within_5A,residues_within_8A,residues_within_12A
+AP2,3,0,False,,False,0,0,0
+AXIN_GSK3,2,0,False,,False,0,0,0
+BINDER,8,3,True,19.88,False,0,0,0
+CACHD1,1,0,False,,False,0,0,0
+DKK,5,2,True,19.92,False,0,0,0
+FZD,5,1,True,,True,0,0,0
+KREMEN,1,0,False,,False,0,0,0
+SOST,2,2,True,19.08,False,0,0,0
+WNT,4,1,True,27.09,False,0,0,0

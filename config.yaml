@@ -1,0 +1,58 @@
+# Settings for the LRP6 c.845-1G>A analysis. Paths are relative to this file.
+
+project:
+  gene: LRP6
+  uniprot: O75581
+  ensembl_transcript: ENST00000261349   # MANE Select (NM_002336.3)
+  refseq_transcript: NM_002336
+
+paths:
+  inputs: inputs
+  raw: data/raw               # downloaded files
+  processed: data/processed   # tables built from them
+  results: results            # outputs, figures and run report
+
+download:
+  ncbi_email: ""              # optional contact email for NCBI
+  ncbi_api_key: ""            # optional, speeds up the ClinVar download
+  gnomad_dataset: gnomad_r4
+  pdb: true                   # every experimental LRP6 structure in the PDB
+
+variants:
+  clinvar_min_stars: 1
+  use_gnomad_controls: true
+  control_min_af: 1.0e-4
+  disease_keywords:
+    TA: [tooth, teeth, dental, oligodontia, hypodontia, agenesis]
+    CVD: [coronary, myocardial, artery, cardio, heart, hyperlipid, cholesterol, metabolic, atherosclero]
+    BONE: [bone mineral, osteopor, bone density]
+    NTD: [neural tube, spina bifida]
+
+features:
+  interface_cutoff_a: 5.0     # Angstrom
+  interface_max_dist_a: 30.0  # distances are recorded up to this value
+  natural_partners: [DKK, SOST, WNT, WISE, MESD, FZD, RSPO]
+
+md:
+  replicas: 5
+  equilibration_ns: 1.0
+  production_ns: 10.0
+  frame_interval_ps: 10.0
+  timestep_fs: 2.0
+  temperature_k: 310.0
+  minimize_max_iter: 2000
+  nonbonded_cutoff_nm: 2.0
+  platform: auto              # auto | CUDA | OpenCL | CPU
+
+splice_variant:
+  hgvs_c: "NM_002336.3:c.845-1G>A"
+  skipped_exon: 5
+  rna_confirmed: true         # exon 5 skipping shown on RNA; false = PVS1 on prediction
+  pm2_strength: supporting    # ClinGen SVI (2020)
+  exon_lof_common_af: 1.0e-3  # LoF in the skipped exon at or above this AF makes PVS1 not applicable
+  family:
+    affected_carriers: 1      # the proband
+    unaffected_carriers: 1    # the father
+    informative_meioses: 1
+    affected_noncarriers: null  # set from the pedigree (BS4)
+    phenotype_specific: false # tooth agenesis is genetically heterogeneous (no PP4)

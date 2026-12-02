@@ -1,0 +1,42 @@
+{
+ "lrp6_chains_total": 38,
+ "block_fraction_required": 0.9,
+ "chains_spanning_region": 12,
+ "entries_spanning_region": 10,
+ "entries_spanning_region_ids": [
+  "3S94",
+  "3SOB",
+  "3SOQ",
+  "3SOV",
+  "4DG6",
+  "5GJE",
+  "6L6R",
+  "7NAM",
+  "8CTG",
+  "8FFE"
+ ],
+ "partner_bound_entries": 25,
+ "entries_resolving_region": 8,
+ "partners_total": 9,
+ "partners_testable": 5,
+ "partners_tested": [
+  "BINDER",
+  "DKK",
+  "FZD",
+  "SOST",
+  "WNT"
+ ],
+ "partners_not_resolved": [
+  "AP2",
+  "AXIN_GSK3",
+  "CACHD1",
+  "KREMEN"
+ ],
+ "partners_beyond_recorded_range": [
+  "FZD"
+ ],
+ "recorded_range_a": 30.0,
+ "closest_approach_a": 19.08,
+ "closest_partner": "SOST",
+ "residues_within_8A": 0
+}

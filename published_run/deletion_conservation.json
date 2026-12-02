@@ -1,0 +1,15 @@
+{
+ "comparator": "rest of the ectodomain",
+ "ectodomain_range": [
+  20,
+  1370
+ ],
+ "mean_phylop_region": 5.603,
+ "mean_phylop_rest_ectodomain": 5.8,
+ "n_positions_region": 28,
+ "n_positions_rest": 903,
+ "n_residues_in_block": 44,
+ "mannwhitney_p": 0.83492589913766,
+ "lrp5_identity_percent": 65.9,
+ "lrp5_aligned_region": "299-337"
+}

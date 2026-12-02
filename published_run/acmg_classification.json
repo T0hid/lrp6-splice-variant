@@ -1,0 +1,41 @@
+{
+ "variant": "NM_002336.3:c.845-1G>A",
+ "protein": "p.(Ala282_Asp325del)",
+ "critical_region": false,
+ "critical_region_criteria": [
+  {
+   "criterion": "pathogenic or likely pathogenic non-truncating variants in the region (ClinVar)",
+   "met": false,
+   "value": 0
+  },
+  {
+   "criterion": "experimental evidence of a critical role (protein-level assays)",
+   "met": false,
+   "value": 0
+  },
+  {
+   "criterion": "region contacts a binding partner within 8 A in an experimental structure",
+   "met": false,
+   "value": 0
+  }
+ ],
+ "structural_context_not_used": [
+  "removes the whole annotated EGF-like 1 domain (UniProt 282-324)",
+  "removes 3 disulfide bonds and 6 cysteines, leaving no unpaired cysteine",
+  "packs against propeller 1 (736 A2 buried, 22 residues contacted)",
+  "AlphaFold pLDDT 90.5 against 88.3 for the rest of the ectodomain",
+  "phyloP 5.603 against 5.8 for the rest of the ectodomain (p = 0.83); LRP5 identity 65.9%"
+ ],
+ "pvs1_strength": "moderate",
+ "codes": [
+  "PVS1_moderate",
+  "PM2_supporting"
+ ],
+ "total_points": 3,
+ "classification": "Uncertain significance",
+ "sensitivity_pm2_moderate": {
+  "total_points": 4,
+  "classification": "Uncertain significance"
+ },
+ "points_needed_for_likely_pathogenic": 3
+}

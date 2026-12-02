@@ -1,0 +1,13 @@
+code,strength,points,evidence,reasoning
+PVS1 (RNA),moderate,2,"Canonical splice acceptor (c.845-1G>A). RNA analysis shows skipping of exon 5 (132 nt), an in-frame deletion of 44 residues, p.(Ala282_Asp325del), 2.73% of the protein. gnomAD holds 5 predicted loss-of-function variants in exon 5, none above allele frequency 6.6e-06, and exon 5 is part of the MANE Select transcript.","In-frame skipping removing 2.73% of the protein (less than 10%); no pathogenic non-truncating variant or experimental evidence shows the region is critical, so the 10% rule gives moderate"
+PM2,supporting,1,Absent from gnomAD v4 exomes and genomes. Mean depth at the site 32.0x in exomes (97% of samples above 20x) and 32.1x in genomes (98% above 20x).,"Applied at supporting, as recommended by ClinGen SVI (2020)."
+PVS1 critical-region branch,not met,0,pathogenic or likely pathogenic non-truncating variants in the region (ClinVar): 0; experimental evidence of a critical role (protein-level assays): 0; region contacts a binding partner within 8 A in an experimental structure: 0,"Abou Tayoun et al. define a critical region by pathogenic non-truncating variants or experimental evidence. Neither exists for residues 282-325, so the structural features of the module are reported as context and do not raise PVS1."
+PM1,not met,0,0 ClinVar pathogenic or likely pathogenic missense variants among 49 missense variants in the region.,PM1 needs a mutational hot spot or a well-established functional domain without benign variation; no pathogenic missense variant has been reported in the module.
+PM4,not applied,0,In-frame deletion of 44 residues.,Not combined with PVS1 at any strength (Abou Tayoun et al. 2018).
+PS3,not applied,0,No protein-level assay.,An RNA result is captured by PVS1 (RNA) and not counted again (Walker et al. 2023).
+PP3,not applied,0,Canonical splice-site variant.,Not combined with PVS1 for a canonical splice-site variant (Abou Tayoun et al. 2018).
+PS2 / PM6,not applied,0,Inherited from the father.,The variant is not de novo.
+PP4,not applied,0,Non-syndromic oligodontia.,"Tooth agenesis is genetically heterogeneous (WNT10A, PAX9, MSX1, AXIN2, EDA and others), so the phenotype does not point to a single gene."
+PP1,not applied,0,1 affected carrier and 1 unaffected carrier in the family.,Co-segregation needs more than one affected carrier.
+BS2,not applied,0,1 unaffected adult carrier (the father).,"BS2 assumes full penetrance. Reduced penetrance is reported for LRP6-related tooth agenesis, so one unaffected carrier is not counted against the variant."
+BS4,not assessed,0,Phenotypes of non-carrier relatives not entered.,BS4 applies if an affected relative does not carry the variant (splice_variant.family.affected_noncarriers in config.yaml).

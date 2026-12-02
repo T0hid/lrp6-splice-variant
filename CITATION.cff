@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the article."
+title: "Code for: An LRP6 splice-acceptor variant causes in-frame loss of the first EGF-like module in non-syndromic oligodontia"
+type: software
+authors:
+  - family-names: Ghasemnejad
+    given-names: Tohid
+  - family-names: Intarak
+    given-names: Narin
+  - family-names: Jahanian
+    given-names: Khadijeh Hoda
+  - family-names: Chaikuang
+    given-names: Phanomkorn Akira
+  - family-names: Lovell
+    given-names: Nigel H.
+  - family-names: Porntaveetus
+    given-names: Thantrira
+  - family-names: Alinejad-Rokny
+    given-names: Hamid
+repository-code: "https://github.com/T0hid/lrp6-splice-variant"
+license: MIT
+version: 1.0.0

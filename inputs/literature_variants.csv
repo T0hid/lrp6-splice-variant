@@ -1,0 +1,4 @@
+# Published LRP6 missense variants. Add rows by hand. Lines starting with # are ignored.
+# disease_group: TA (tooth agenesis), CVD (coronary/metabolic), BONE, NTD, OTHER
+# functional_result: abnormal | normal | unclear | (empty = not reported)
+variant,disease_group,phenotype,functional_assay,functional_result,source,doi,notes
