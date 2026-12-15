@@ -320,6 +320,39 @@ def test_in_frame_skip_has_no_nmd():
     assert _nmd(ex, 2, "MA*AA", "MAAAA", 0) is True     # stop at c.7, last junction at c.99
 
 
+# ------------------------------------------------------- conservation
+
+def test_phylop_counts_each_nucleotide_once():
+    """phyloP belongs to the nucleotide. Three changes listed at one nucleotide
+    must weigh the same as one change listed at another."""
+    import pandas as pd
+    from lrp6vs.features_2d import phylop_per_residue
+    rec = pd.DataFrame({"pos": [10, 10, 10, 10, 11],
+                        "genomic_pos": [100, 100, 100, 101, 103],
+                        "phylop100": [2.0, 2.0, 2.0, 8.0, 5.0]})
+    out = phylop_per_residue(rec).set_index("pos")
+    assert out.loc[10, "phylop100"] == pytest.approx(5.0)      # (2 + 8) / 2, not (2+2+2+8) / 4
+    assert out.loc[10, "n_nucleotides"] == 2
+    assert out.loc[11, "phylop100"] == pytest.approx(5.0)
+
+
+def test_conservation_covers_every_residue():
+    """The comparison must not depend on which variants have been observed: every
+    residue of the block and of the comparator has a score, the cysteines included."""
+    import pandas as pd
+    c = published("deletion_conservation.json")
+    assert c["n_positions_region"] == c["n_residues_in_block"] == 44
+    assert c["n_positions_rest"] == c["n_residues_rest_ectodomain"]
+    table = pd.read_csv(PUBLISHED / "deletion_conservation_per_residue.csv")
+    e0, e1 = c["ectodomain_range"]
+    assert sorted(table.pos) == list(range(e0, e1 + 1))
+    block = table[table.in_block]
+    cys = set(published("deletion_lost_features.json")["cysteines_removed"])
+    assert len(cys) == 6 and cys <= set(block.pos)
+    assert block.phylop100.mean() == pytest.approx(c["mean_phylop_region"], abs=1e-3)
+    assert table[~table.in_block].phylop100.mean() == pytest.approx(c["mean_phylop_rest_ectodomain"], abs=1e-3)
+
+
 # ------------------------------------------------- the MD size correction
 
 def test_md_metrics_are_restricted_to_shared_residues():

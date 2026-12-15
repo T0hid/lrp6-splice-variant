@@ -1,5 +1,25 @@
 # Changes
 
+## 15 December 2026, conservation and figures
+
+- `lrp6vs/features_2d.py`, `lrp6vs/deletion.py`: phyloP is read for every residue of the
+  ectodomain. dbNSFP lists every possible missense change with the phyloP score of its
+  nucleotide; each nucleotide is counted once and a residue takes the mean over the nucleotides
+  of its codon at which a missense change is possible. Before, a residue was scored only if a
+  missense variant had been observed at it (28 of the 44 block residues and 903 of the 1,307
+  comparator residues), which left out five of the six cysteines of the module. The comparison
+  is now 5.561 against 5.700, p = 0.88 (before 5.603 against 5.800, p = 0.83).
+- `published_run/deletion_conservation_per_residue.csv` (new): the score of every residue.
+- `lrp6vs/figures_paper.py`: Figure 4 redrawn. Panel f shows the new values, and the y axis of
+  panel e reads "contacted residues".
+- `lrp6vs/figure6_struct.py`: panel b is titled "Wild type with EGF-like 1 hidden", because it
+  shows the wild-type structure with the module not drawn. The blue part is labelled "PE2 and
+  flanking residues" (326 to 630; PE2 itself is 328 to 628 in UniProt).
+- Stages re-run: `deletion`, `acmg`, `figures` (4 and 6) and `report`. The classification is
+  unchanged; `acmg_classification.json` differs only in the phyloP numbers of the structural
+  context line.
+- `tests/`: 2 new tests, 60 in all.
+
 ## 14 December 2026, evidence table
 
 - `inputs/region_functional_evidence.csv`, row E2 (Culi et al. 2004): `read_from` is now

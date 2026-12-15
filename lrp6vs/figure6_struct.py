@@ -1,7 +1,7 @@
 """Figure 6: the EGF-like 1 module in the LRP6 E1E2 crystal structure.
 
 Replaces the earlier matplotlib backbone trace with a PyMOL cartoon render of
-PDB 3S94 chain A (Chen et al. 2011, LRP6 E1E2, residues 20-630), which resolves
+PDB 3S94 chain A (Cheng et al. 2011, LRP6 E1E2, residues 20-630), which resolves
 the removed block in its native context next to PE2. Falls back to the old
 render3d module when PyMOL is not installed.
 
@@ -123,7 +123,7 @@ def figure6(cfg, info):
     res = cons["residues_removed"]
     d0, d1 = min(res), max(res)
     p0, p1 = info.domains["E1"][0] + 1, d0 - 1
-    e0, e1 = d1 + 1, 630
+    e0, e1 = d1 + 1, 630          # PE2 is 328-628 (UniProt); the crystallised chain ends at 630
     covered = sorted(set(int(x) for x in pack["contact_positions"]))
     pairs = lost.get("disulfides_entirely_lost") or []
     cys = sorted({int(c) for pr in pairs for c in pr}) or sorted(lost.get("cysteines_removed", []))
@@ -161,7 +161,8 @@ def figure6(cfg, info):
                 fontweight="bold", color=INK, ha="left", va="top")
 
     panel(fig.add_subplot(gs[0, 0]), A, "Wild type", "a")
-    panel(fig.add_subplot(gs[0, 1]), B, f"Module deleted, {cons['hgvs_p']}", "b")
+    # panel b is the wild-type structure with the module not drawn, not a model of the variant
+    panel(fig.add_subplot(gs[0, 1]), B, "Wild type with EGF-like 1 hidden", "b")
     panel(fig.add_subplot(gs[1, 0]), C, "EGF-like 1 and its three disulfide bonds", "c")
 
     axt = fig.add_subplot(gs[1, 1]); axt.axis("off")
@@ -172,7 +173,7 @@ def figure6(cfg, info):
         ("propeller face it covers", "#228b22",
          f"{pack['contacting_residues_in_rest']} residues, "
          f"{pack['heavy_atom_contacts_within_4.5A']} heavy-atom contacts"),
-        ("PE2", "#6ca6dc", f"residues {e0}–{e1}"),
+        ("PE2 and flanking residues", "#6ca6dc", f"residues {e0}–{e1}, to the end of the chain"),
         ("disulfide bonds", "#e6c200", bonds),
     ]
     y = 0.95

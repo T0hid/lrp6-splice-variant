@@ -422,23 +422,37 @@ def module_packing(cfg, info, residues: list[int], unit: str = "E1") -> dict:
 
 
 def conservation(cfg, info, residues: list[int]) -> dict:
-    """Conservation of the removed region: phyloP per position, and the LRP5 paralogue.
+    """Conservation of the removed region: phyloP per residue, and the LRP5 paralogue.
 
-    phyloP comes from dbNSFP and is available only at positions with an annotated
-    missense change. The comparator is the rest of the ectodomain.
+    phyloP is read for every residue from the dbNSFP download, which lists every
+    possible non-synonymous single-nucleotide change, so the comparison does not
+    depend on which variants have been observed. Each residue takes the mean
+    phyloP of the nucleotides of its codon at which a missense change is possible.
+    The comparator is the rest of the ectodomain.
     """
-    f2 = pd.read_csv(require(cfg.processed("features_2d.csv"), "features"))
-    v = pd.read_csv(require(cfg.processed("variants.csv"), "variants"))
-    m = f2.merge(v[["variant", "pos"]], on="variant").groupby("pos").phylop100.mean()
+    from .features_2d import position_phylop
+    table = position_phylop(cfg, info)
+    m = table.set_index("pos").phylop100
     e0, e1 = _ectodomain(info, m.index.max())
     rset = set(residues)
     inside = m[m.index.isin(rset)]
     rest = m[(m.index >= e0) & (m.index <= e1) & ~m.index.isin(rset)]
     cmp_ = _compare(inside, rest, 3)
+    ecto = table[table.pos.between(e0, e1)].copy()
+    ecto["in_block"] = ecto.pos.isin(rset)
+    ecto["phylop100"] = ecto.phylop100.round(3)
+    ecto.to_csv(cfg.results("deletion_conservation_per_residue.csv"), index=False)
     out = {"comparator": "rest of the ectodomain", "ectodomain_range": [e0, e1],
+           "source": "dbNSFP, every possible missense change of the MANE transcript",
+           "per_residue_rule": "mean phyloP 100-way over the nucleotides of the codon at which a "
+                               "missense change is possible, each nucleotide counted once",
            "mean_phylop_region": cmp_["region_mean"], "mean_phylop_rest_ectodomain": cmp_["rest_mean"],
+           "median_phylop_region": cmp_["region_median"],
+           "median_phylop_rest_ectodomain": cmp_["rest_median"],
            "n_positions_region": cmp_["n_region"], "n_positions_rest": cmp_["n_rest"],
-           "n_residues_in_block": len(rset), "mannwhitney_p": cmp_["mannwhitney_p"]}
+           "n_residues_in_block": len(rset),
+           "n_residues_rest_ectodomain": (e1 - e0 + 1) - len(rset),
+           "mannwhitney_p": cmp_["mannwhitney_p"]}
     # paralogue: LRP5 (O75197) has the same four propeller-EGF units
     try:
         r = requests.get("https://rest.uniprot.org/uniprotkb/O75197.json", timeout=90).json()

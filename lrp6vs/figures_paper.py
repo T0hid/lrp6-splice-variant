@@ -257,11 +257,11 @@ def figure4(cfg, info):
 
     # (e) how the module packs against the propeller
     e = axes[2, 0]
-    _ax(e, "The module packs against the propeller", xlabel="residue of propeller 1 contacted")
+    _ax(e, "The module packs against the propeller", xlabel="residue of propeller 1 contacted",
+        ylabel="contacted residues")
     _tag(fig, e, "e")
     cp = pack["contact_positions"]
     e.hist(cp, bins=max(8, len(set(cp)) // 2), color=GREEN, rwidth=0.9)
-    e.set_ylabel("contacted residues per bin")
     e.text(0.5, -0.46, f"{pack['heavy_atom_contacts_within_4.5A']} heavy-atom contacts with "
                        f"{pack['contacting_residues_in_rest']} residues;\n"
                        f"{pack['buried_surface_area_a2']:.0f} \u00c5\u00b2 buried "
@@ -269,7 +269,7 @@ def figure4(cfg, info):
            transform=e.transAxes, ha="center", fontsize=6.5, color=INK2, style="italic")
 
     # (f) conservation
-    f = axes[2, 1]; _ax(f, "Conservation", ylabel="mean phyloP (100-way)")
+    f = axes[2, 1]; _ax(f, "Conservation, phyloP 100-way", ylabel="mean phyloP")
     _tag(fig, f, "f")
     vals = [cons_sc["mean_phylop_region"], cons_sc["mean_phylop_rest_ectodomain"]]
     f.bar(["exon 5\nblock", "rest of\nectodomain"], vals, color=[ORANGE, BLUE], width=0.55)
@@ -280,8 +280,8 @@ def figure4(cfg, info):
     f.text(1.42, 2.12, "phyloP 2", fontsize=6, color=INK2, ha="left", va="bottom")
     f.set_xlim(-0.55, 2.05)
     pv = cons_sc.get("mannwhitney_p")
-    note = (f"{cons_sc['n_positions_region']} and {cons_sc['n_positions_rest']} scored positions; "
-            f"not more conserved\nthan the rest of the ectodomain (p = {pv:.2f}). "
+    note = (f"all {cons_sc['n_positions_region']} block residues against the other "
+            f"{cons_sc['n_positions_rest']}\nof the ectodomain (p = {pv:.2f}). "
             f"LRP5 identity {cons_sc.get('lrp5_identity_percent','na')}%")
     f.text(0.5, -0.46, note, transform=f.transAxes, ha="center", fontsize=6.5,
            color=INK2, style="italic")

@@ -147,9 +147,10 @@ def write_report(cfg) -> Path:
               f"{prof['max_gnomad_af_in_region']:.1e}; ClinVar {prof['clinvar_in_region']}; "
               f"P/LP: {prof['plp_missense_in_region']}"]
     if conv:
-        L += [f"- phyloP: {conv['mean_phylop_region']} ({conv['n_positions_region']} positions) against "
-              f"{conv['mean_phylop_rest_ectodomain']} ({conv['n_positions_rest']} positions), "
-              f"p = {conv['mannwhitney_p']:.2f}",
+        L += [f"- phyloP, mean per residue: {conv['mean_phylop_region']} ({conv['n_positions_region']} "
+              f"residues) against {conv['mean_phylop_rest_ectodomain']} ({conv['n_positions_rest']} "
+              f"residues), p = {conv['mannwhitney_p']:.2f}. Each residue takes the mean over the "
+              "nucleotides of its codon at which a missense change is possible (dbNSFP).",
               f"- LRP5 identity over the module: {conv.get('lrp5_identity_percent', 'na')}%"]
     if pack:
         L += [f"- Packing: {pack['heavy_atom_contacts_within_4.5A']} heavy-atom contacts with "
@@ -239,9 +240,10 @@ def write_report(cfg) -> Path:
           "- `results/figures/Figure3_molecular_consequence.*` splicing, domains, disulfides, interfaces",
           "- `results/figures/Figure4_region_evidence.*` the block against the rest of the ectodomain",
           "- `results/figures/Figure5_acmg.*` PVS1 decision path and evidence points",
-          "- `results/figures/Figure6_structure.*` propeller 1 with and without the module",
+          "- `results/figures/Figure6_structure.*` the module in the E1E2 crystal structure, shown and hidden",
           "- `results/figures/Figure7_md.*` every replica, shifts with exact intervals",
           "- `results/acmg_evidence.csv` the evidence table, including criteria considered and not applied",
+          "- `results/deletion_conservation_per_residue.csv` phyloP for every residue of the ectodomain",
           "- `results/variant_site_gnomad.json`, `results/deletion_*.json` every number above", ""]
     out = cfg.results("RUN_REPORT.md")
     out.write_text("\n".join(L), encoding="utf-8")

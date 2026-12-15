@@ -68,9 +68,12 @@ def _pick(value, idx):
         return np.nan
 
 
-def parse_dbnsfp(cfg, info) -> pd.DataFrame:
+def _mane_missense(cfg, info) -> tuple[list, int]:
+    """Every dbNSFP record that is a missense change of the MANE protein, as
+    (hit, dbnsfp record, transcript index, ref, pos, alt), and the number of
+    records on the MANE transcript that are not such a change."""
     tx = cfg["project"]["ensembl_transcript"]
-    rows, skipped = [], 0
+    records, skipped = [], 0
     for hit in read_json(require(cfg.raw("dbnsfp_myvariant.json"), "download")):
         db = hit.get("dbnsfp", {})
         txs = _get(db, ("ensembl", "transcriptid"))
@@ -93,7 +96,14 @@ def parse_dbnsfp(cfg, info) -> pd.DataFrame:
         if found is None:
             skipped += 1
             continue
-        ref, pos, alt = found
+        records.append((hit, db, idx) + found)
+    return records, skipped
+
+
+def parse_dbnsfp(cfg, info) -> pd.DataFrame:
+    records, skipped = _mane_missense(cfg, info)
+    rows = []
+    for _hit, db, idx, ref, pos, alt in records:
         row = {"variant": variant_name(ref, pos, alt)}
         for name, path in DBNSFP_MAP.items():
             row[name] = _pick(_get(db, path), idx)
@@ -102,6 +112,46 @@ def parse_dbnsfp(cfg, info) -> pd.DataFrame:
         LOG.info("dbNSFP: %d records are not a missense change of the MANE protein, skipped", skipped)
     df = pd.DataFrame(rows)
     return df.groupby("variant").mean(numeric_only=True).reset_index()
+
+
+def phylop_per_residue(records: pd.DataFrame) -> pd.DataFrame:
+    """One phyloP value per residue from per-variant records.
+
+    `records` has one row per missense change with columns pos (residue),
+    genomic_pos (nucleotide) and phylop100. phyloP is a score of the nucleotide,
+    so each nucleotide is counted once, whatever the number of changes listed at
+    it, and the residue takes the mean over its nucleotides.
+    """
+    r = records.dropna(subset=["phylop100"])
+    per_nt = r.groupby(["pos", "genomic_pos"], as_index=False).phylop100.mean()
+    out = per_nt.groupby("pos").phylop100.agg(phylop100="mean", n_nucleotides="size").reset_index()
+    return out.astype({"pos": int, "n_nucleotides": int})
+
+
+def _genomic_pos(variant_id: str):
+    """Nucleotide position from a MyVariant id such as chr12:g.12121193T>A."""
+    digits = ""
+    for ch in str(variant_id).split("g.")[-1]:
+        if not ch.isdigit():
+            break
+        digits += ch
+    return int(digits) if digits else None
+
+
+def position_phylop(cfg, info) -> pd.DataFrame:
+    """phyloP 100-way for every residue of the MANE protein.
+
+    dbNSFP lists every possible non-synonymous single-nucleotide change, so every
+    codon is covered whether or not a variant has been observed in it. The
+    nucleotides that enter are those at which a missense change is possible.
+    """
+    records, _ = _mane_missense(cfg, info)
+    rec = pd.DataFrame([{"pos": pos, "ref": ref, "genomic_pos": _genomic_pos(hit.get("_id", "")),
+                         "phylop100": _pick(_get(db, DBNSFP_MAP["phylop100"]), idx)}
+                        for hit, db, idx, ref, pos, _alt in records]).dropna(subset=["genomic_pos"])
+    out = phylop_per_residue(rec)
+    return out.merge(rec.drop_duplicates("pos")[["pos", "ref"]], on="pos")[
+        ["pos", "ref", "n_nucleotides", "phylop100"]]
 
 
 def parse_alphamissense(cfg) -> pd.DataFrame:

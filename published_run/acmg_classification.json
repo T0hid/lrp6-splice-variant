@@ -28,7 +28,7 @@
   "removes 3 disulfide bonds and 6 cysteines, leaving no unpaired cysteine",
   "packs against propeller 1 (736 A2 buried, 22 residues contacted)",
   "AlphaFold pLDDT 90.5 against 88.3 for the rest of the ectodomain",
-  "phyloP 5.603 against 5.8 for the rest of the ectodomain (p = 0.83); LRP5 identity 65.9%"
+  "phyloP 5.561 against 5.7 for the rest of the ectodomain (p = 0.88); LRP5 identity 65.9%"
  ],
  "pvs1_strength": "moderate",
  "codes": [

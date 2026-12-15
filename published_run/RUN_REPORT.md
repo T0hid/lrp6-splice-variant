@@ -1,6 +1,6 @@
 # LRP6 c.845-1G>A: run report
 
-Generated 2026-12-15 03:24 from this run's output files.
+Generated 2026-12-15 06:03 from this run's output files.
 
 ## 1. Molecular consequence
 
@@ -40,7 +40,7 @@ Partners that appear only in structures that do not model the block could not be
 - AlphaFold pLDDT: 90.5 (all 44 block residues) against 88.3 (1307 residues)
 - Burial (1 - RSA): 0.713 against 0.767
 - 49 missense variants in the block, highest gnomAD AF 7.8e-05; ClinVar {'none': 41, 'VUS': 7, 'conflicting': 1}; P/LP: 0
-- phyloP: 5.603 (28 positions) against 5.8 (903 positions), p = 0.83
+- phyloP, mean per residue: 5.561 (44 residues) against 5.7 (1307 residues), p = 0.88. Each residue takes the mean over the nucleotides of its codon at which a missense change is possible (dbNSFP).
 - LRP5 identity over the module: 65.9%
 - Packing: 226 heavy-atom contacts with 22 propeller residues, 736 A2 buried (21% of the module surface)
 
@@ -112,14 +112,15 @@ Structural context, reported but not used for the call:
 - removes 3 disulfide bonds and 6 cysteines, leaving no unpaired cysteine
 - packs against propeller 1 (736 A2 buried, 22 residues contacted)
 - AlphaFold pLDDT 90.5 against 88.3 for the rest of the ectodomain
-- phyloP 5.603 against 5.8 for the rest of the ectodomain (p = 0.83); LRP5 identity 65.9%
+- phyloP 5.561 against 5.7 for the rest of the ectodomain (p = 0.88); LRP5 identity 65.9%
 
 ## 8. Files
 
 - `results/figures/Figure3_molecular_consequence.*` splicing, domains, disulfides, interfaces
 - `results/figures/Figure4_region_evidence.*` the block against the rest of the ectodomain
 - `results/figures/Figure5_acmg.*` PVS1 decision path and evidence points
-- `results/figures/Figure6_structure.*` propeller 1 with and without the module
+- `results/figures/Figure6_structure.*` the module in the E1E2 crystal structure, shown and hidden
 - `results/figures/Figure7_md.*` every replica, shifts with exact intervals
 - `results/acmg_evidence.csv` the evidence table, including criteria considered and not applied
+- `results/deletion_conservation_per_residue.csv` phyloP for every residue of the ectodomain
 - `results/variant_site_gnomad.json`, `results/deletion_*.json` every number above
