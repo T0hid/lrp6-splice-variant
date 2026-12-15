@@ -351,9 +351,14 @@ def run(cfg, info, skipped_exon: int = 5) -> dict:
     iface = interface_check(cfg, info, res)
     prof = region_profile(cfg, info, res)
     pack = module_packing(cfg, info, res)
+    from .packing_pdb import module_packing_pdb
+    pack_exp = module_packing_pdb(cfg, info, res)
+    from .junction import junction_geometry
+    junc = junction_geometry(cfg, res)
     cons_sc = conservation(cfg, info, res)
     build_models(cfg, info, res)
     summary = {"consequence": cons, "lost": lost, "profile": prof, "packing": pack,
+               "packing_experimental": pack_exp, "junction_geometry": junc,
                "conservation": cons_sc, "interface": iface.to_dict("records")}
     write_json(summary, cfg.results("deletion_summary.json"))
     return summary

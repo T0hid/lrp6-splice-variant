@@ -1,0 +1,66 @@
+{
+ "deleted_range": [
+  282,
+  325
+ ],
+ "flanking_residues": [
+  281,
+  326
+ ],
+ "n_chains_measured": 9,
+ "n_entries_measured": 6,
+ "ca_distance_min_a": 22.83,
+ "ca_distance_median_a": 34.14,
+ "ca_distance_max_a": 34.98,
+ "bonded_ca_distance_a": 3.8,
+ "gap_to_close_a": 30.34,
+ "residues_needed_to_span_median": 10,
+ "residues_removed": 44,
+ "per_chain": [
+  {
+   "pdb": "3S94",
+   "chain": "A",
+   "ca_distance_a": 34.04
+  },
+  {
+   "pdb": "3S94",
+   "chain": "B",
+   "ca_distance_a": 34.27
+  },
+  {
+   "pdb": "4DG6",
+   "chain": "A",
+   "ca_distance_a": 23.92
+  },
+  {
+   "pdb": "5GJE",
+   "chain": "A",
+   "ca_distance_a": 23.92
+  },
+  {
+   "pdb": "6L6R",
+   "chain": "A",
+   "ca_distance_a": 34.77
+  },
+  {
+   "pdb": "6L6R",
+   "chain": "B",
+   "ca_distance_a": 34.98
+  },
+  {
+   "pdb": "8CTG",
+   "chain": "B",
+   "ca_distance_a": 22.83
+  },
+  {
+   "pdb": "8CTG",
+   "chain": "C",
+   "ca_distance_a": 34.79
+  },
+  {
+   "pdb": "8FFE",
+   "chain": "A",
+   "ca_distance_a": 34.14
+  }
+ ]
+}

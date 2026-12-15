@@ -50,6 +50,14 @@ splice_variant:
   rna_confirmed: true         # exon 5 skipping shown on RNA; false = PVS1 on prediction
   pm2_strength: supporting    # ClinGen SVI (2020)
   exon_lof_common_af: 1.0e-3  # LoF in the skipped exon at or above this AF makes PVS1 not applicable
+  # Criteria of the earlier pathogenic assessment (ClinVar submission SCV001781216). The public
+  # ClinVar record names the 2015 ACMG/AMP guideline and lists no criteria. Drawn in Figure 5
+  # for comparison only.
+  earlier_assessment:
+    PVS1: very_strong
+    PM2: moderate
+    PP3: supporting
+    PP4: supporting
   family:
     affected_carriers: 1      # the proband
     unaffected_carriers: 1    # the father

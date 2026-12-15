@@ -79,6 +79,8 @@ def test_tavtigian_point_values():
 @pytest.mark.parametrize("codes,expected", [
     (["moderate", "supporting"], 3),               # the LRP6 variant as classified
     (["moderate", "moderate"], 4),                 # PM2 at moderate instead
+    (["strong", "supporting"], 5),                 # if the module is taken as critical
+    (["strong", "moderate"], 6),                   # ... and PM2 at moderate as well
     (["very_strong", "moderate"], 10),
 ])
 def test_points_sum(codes, expected):
@@ -119,6 +121,108 @@ def test_critical_region_uses_the_abou_tayoun_definition():
     assert a["critical_region"] is False
     assert all(not c["met"] for c in a["critical_region_criteria"])
     assert a["structural_context_not_used"], "structural context should still be reported"
+
+
+# ------------------------------------------- sensitivity scenarios
+
+def test_every_sensitivity_scenario_is_written_and_adds_up():
+    """The paper quotes each scenario, so each must be in the output, not drawn by a figure."""
+    a = published("acmg_classification.json")
+    sc = a["sensitivity_scenarios"]
+    assert len(sc) == 6
+    assert sum(x["is_the_call"] for x in sc) == 1
+    for x in sc:
+        assert x["points"] == POINTS[x["pvs1"]] + POINTS[x["pm2"]]
+        assert x["classification"] == verdict(x["points"])
+    got = {(x["pvs1"], x["pm2"]): x["points"] for x in sc}
+    assert got == {("moderate", "supporting"): 3, ("moderate", "moderate"): 4,
+                   ("supporting", "supporting"): 2, ("supporting", "moderate"): 3,
+                   ("strong", "supporting"): 5, ("strong", "moderate"): 6}
+
+
+def test_only_strong_pvs1_with_moderate_pm2_leaves_uncertain_significance():
+    """Taking the module as critical is not enough by itself: with PM2 at the strength
+    ClinGen recommends the variant is still a VUS at five points."""
+    a = published("acmg_classification.json")
+    other = a["sensitivity_summary"]["scenarios_with_another_classification"]
+    assert [(x["pvs1"], x["pm2"], x["points"], x["classification"]) for x in other] == \
+        [("strong", "moderate", 6, "Likely pathogenic")]
+    assert a["sensitivity_summary"]["n_same_classification_as_call"] == 5
+
+
+def test_scenarios_follow_the_decision_tree():
+    from lrp6vs.acmg import sensitivity_scenarios
+    cons = published("deletion_consequence.json")
+    site = published("variant_site_gnomad.json")
+    sc = sensitivity_scenarios(cons, site, True, "moderate", "supporting", 3)
+    assert {x["pvs1"] for x in sc} == {"supporting", "moderate", "strong"}
+    assert {x["pm2"] for x in sc} == {"supporting", "moderate"}
+
+
+# ------------------------------- published experiments on the removed region
+
+def test_published_experiments_are_reported_whatever_the_judgement(cfg_published):
+    """A study must appear in the output even when it is judged not to prove a
+    critical role; the reader, not the code, decides whether the judgement holds."""
+    from lrp6vs.acmg import load_functional_evidence
+    ev = load_functional_evidence(cfg_published)
+    assert "p.Tyr306His" in set(ev.subject)
+    assert set(ev.establishes_critical_region) <= {"yes", "no"}
+    assert (ev.reason.str.len() > 20).all(), "each judgement needs its reason"
+    a = published("acmg_classification.json")
+    crit = next(c for c in a["critical_region_criteria"] if "experimental" in c["criterion"])
+    assert crit["studies_reported"] == len(ev) == len(a["experimental_evidence_on_region"])
+    assert crit["value"] == int((ev.establishes_critical_region == "yes").sum())
+    assert a["critical_region"] is (crit["value"] > 0 or any(
+        c["met"] for c in a["critical_region_criteria"] if c is not crit))
+
+
+def test_tyr306his_lies_inside_the_removed_block():
+    c = published("deletion_consequence.json")
+    assert 306 in c["residues_removed"]
+
+
+# ------------------------------------------- ClinVar in the skipped exon
+
+def test_clinvar_region_covers_all_variant_types():
+    """The critical-region test needs every non-truncating record, not missense alone."""
+    s = published("clinvar_region_summary.json")
+    assert s["skipped_exon_interval_grch38"] == ["12", 12183980, 12184111]
+    assert s["skipped_exon_interval_grch38"][2] - s["skipped_exon_interval_grch38"][1] + 1 == \
+        published("deletion_consequence.json")["coding_nt_removed"]
+    assert s["n_plp_non_truncating_in_exon"] == 0
+    assert s["n_other_plp_at_canonical_splice_sites"] == 0
+    prof = published("deletion_region_profile.json")
+    assert s["n_missense_in_exon"] == prof["clinvar_submitted_in_region"]
+
+
+def test_the_variants_own_record_has_one_submitter():
+    """No independent laboratory has asserted pathogenicity for this variant."""
+    vr = published("clinvar_region_summary.json")["variant_record"]
+    assert vr["accession"] == "VCV001199176"
+    assert vr["n_submitters"] == 1
+
+
+def test_exon_interval_can_be_derived_from_the_variant_position(cfg_published, monkeypatch):
+    """Acceptor variant on the minus strand: the exon starts one base 3' of it."""
+    from lrp6vs import clinvar_region
+    real = clinvar_region.read_json
+
+    def without_bounds(path):
+        d = real(path)
+        if str(path).endswith("variant_site_gnomad.json"):
+            d = {k: v for k, v in d.items() if not k.startswith("skipped_exon_g_")}
+        return d
+    monkeypatch.setattr(clinvar_region, "read_json", without_bounds)
+    iv = clinvar_region.exon_interval(cfg_published)
+    assert (iv["start"], iv["end"]) == (12183980, 12184111)
+
+
+def test_unobserved_lof_variants_are_counted_apart():
+    s = published("variant_site_gnomad.json")
+    observed = [v for v in s["exon_lof_variants"] if v["ac"] > 0]
+    assert s["exon_lof_observed_count"] == len(observed) <= s["exon_lof_count"]
+    assert published("acmg_classification.json")["exon_lof_observed_in_gnomad"] == len(observed)
 
 
 def test_pm1_is_reported_as_not_met():

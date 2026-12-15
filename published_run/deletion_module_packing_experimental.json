@@ -1,0 +1,150 @@
+{
+ "source": "PDB 3S94 chain A",
+ "cutoff_a": 4.5,
+ "module_range": [
+  282,
+  325
+ ],
+ "module_residues_resolved": 44,
+ "module_residues_expected": 44,
+ "module_sasa_alone_a2": 3463.4,
+ "propeller1_range": [
+  20,
+  281
+ ],
+ "pe2_range": [
+  326,
+  628
+ ],
+ "vs_propeller1": {
+  "partner": "beta-propeller 1",
+  "partner_residues_resolved": 238,
+  "heavy_atom_contacts_within_4.5A": 241,
+  "contacting_residues_in_partner": 22,
+  "contact_positions": [
+   103,
+   105,
+   106,
+   108,
+   110,
+   121,
+   123,
+   128,
+   129,
+   130,
+   131,
+   132,
+   147,
+   148,
+   149,
+   150,
+   151,
+   167,
+   168,
+   169,
+   280,
+   281
+  ],
+  "buried_surface_area_a2": 755.9,
+  "fraction_of_module_surface_buried": 0.218
+ },
+ "vs_pe2": {
+  "partner": "PE2",
+  "partner_residues_resolved": 303,
+  "heavy_atom_contacts_within_4.5A": 76,
+  "contacting_residues_in_partner": 10,
+  "contact_positions": [
+   326,
+   327,
+   328,
+   343,
+   345,
+   346,
+   348,
+   350,
+   352,
+   584
+  ],
+  "buried_surface_area_a2": 318.0,
+  "fraction_of_module_surface_buried": 0.092
+ },
+ "vs_both": {
+  "partner": "beta-propeller 1 + PE2",
+  "partner_residues_resolved": 541,
+  "heavy_atom_contacts_within_4.5A": 317,
+  "contacting_residues_in_partner": 32,
+  "contact_positions": [
+   103,
+   105,
+   106,
+   108,
+   110,
+   121,
+   123,
+   128,
+   129,
+   130,
+   131,
+   132,
+   147,
+   148,
+   149,
+   150,
+   151,
+   167,
+   168,
+   169,
+   280,
+   281,
+   326,
+   327,
+   328,
+   343,
+   345,
+   346,
+   348,
+   350,
+   352,
+   584
+  ],
+  "buried_surface_area_a2": 1057.0,
+  "fraction_of_module_surface_buried": 0.305
+ },
+ "alphafold_comparison": {
+  "alphafold_contacts": 226,
+  "experimental_contacts": 241,
+  "alphafold_contacting_residues": 22,
+  "experimental_contacting_residues": 22,
+  "alphafold_bsa_a2": 735.6,
+  "experimental_bsa_a2": 755.9,
+  "shared_contact_positions": [
+   103,
+   105,
+   106,
+   108,
+   110,
+   121,
+   123,
+   128,
+   129,
+   130,
+   131,
+   132,
+   147,
+   149,
+   150,
+   151,
+   167,
+   168,
+   169,
+   280,
+   281
+  ],
+  "alphafold_only": [
+   171
+  ],
+  "experimental_only": [
+   148
+  ]
+ }
+}

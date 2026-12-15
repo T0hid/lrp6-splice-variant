@@ -1,0 +1,15 @@
+# Published experimental evidence that bears on whether the region removed by the variant
+# (LRP6 residues 282 to 325, the EGF-like 1 module) is critical to protein function.
+# Read by lrp6vs/acmg.py for the critical-region branch of the PVS1 decision tree.
+# Add rows by hand. Lines starting with the hash sign are ignored, so do not use it inside a field.
+#
+# level: variant (a substitution inside the region) | domain (an experiment on the module as a whole)
+# result: abnormal | normal | unclear
+# direct_evidence_in_lrp6: yes | no
+# establishes_critical_region: yes | no. This is the curator's judgement against the definition in
+#   Abou Tayoun et al. 2018, Figure 1 footnote c: "experimental evidence proving a critical role of
+#   the domain and/or presence of non-truncating pathogenic variants in the region". Give the reason.
+# read_from: what the curator actually read, so that a reader knows how far to trust the row.
+evidence_id,level,protein,subject,residue_start,residue_end,assay,result,finding,clinical_context,source,pmid,doi,direct_evidence_in_lrp6,establishes_critical_region,reason,read_from
+E1,variant,LRP6,p.Tyr306His,306,306,"TCF/LEF-1 (TOPFLASH) and JNK-AP1 luciferase reporter assays in transfected HEK293T cells, with a western blot for expression",abnormal,"Canonical WNT reporter activity lower than wild type (P < 0.05), less inhibition of JNK-AP1 signalling, protein expression comparable with wild type","Heterozygous in one patient with myelomeningocele in a neural tube defect cohort; ClinVar VCV002137301, uncertain significance","Allache et al. 2014, Hum Mol Genet 23:1687-99",24203697,10.1093/hmg/ddt558,yes,no,"One missense substitution of uncertain significance, tested by over-expression in a single study. It shows that a change inside the module can lower signalling. It is not a pathogenic non-truncating variant and it does not test loss of the module, so it does not prove a critical role of the domain.",full text
+E2,domain,LpR2 (Drosophila LDL receptor family),beta-propeller expressed without the EGF repeat that follows it,,,"Secretion of domain constructs from Drosophila S2 cells, with and without the chaperone Boca",abnormal,"The propeller alone did not mature through the secretory pathway; the propeller together with its adjacent EGF repeat did, and this depended on Boca",Not a human variant,"Culi, Springer and Mann 2004, EMBO J",15014448,10.1038/sj.emboj.7600132,no,no,"Shows for a related receptor that a YWTD beta-propeller needs the EGF repeat that follows it in order to mature. It was not tested for LRP6 propeller 1, and in the variant receptor propeller 1 is followed directly by the second propeller-EGF unit, which the experiment does not address.",full text

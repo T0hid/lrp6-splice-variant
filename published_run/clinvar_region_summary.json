@@ -1,0 +1,53 @@
+{
+ "gene": "LRP6",
+ "query": "12[chr] AND 12183955:12184136[chrpos38]",
+ "queried": "2026-12-14",
+ "skipped_exon_interval_grch38": [
+  "12",
+  12183980,
+  12184111
+ ],
+ "interval_source": "exon map",
+ "flank_bp": 25,
+ "n_records": 20,
+ "n_records_in_exon": 16,
+ "in_exon_by_classification": {
+  "Uncertain significance": 9,
+  "Benign": 2,
+  "Likely benign": 2,
+  "Likely pathogenic": 1,
+  "Pathogenic": 1,
+  "Conflicting classifications of pathogenicity": 1
+ },
+ "in_exon_by_consequence": {
+  "missense variant; non-coding transcript variant": 5,
+  "synonymous variant; non-coding transcript variant": 5,
+  "missense variant": 3,
+  "frameshift variant; non-coding transcript variant": 1,
+  "frameshift variant": 1,
+  "synonymous variant": 1
+ },
+ "n_missense_in_exon": 8,
+ "n_inframe_indel_in_exon": 0,
+ "n_plp_non_truncating_in_exon": 0,
+ "plp_non_truncating_in_exon": [],
+ "n_plp_truncating_in_exon": 2,
+ "plp_truncating_in_exon": [
+  "NM_002336.3(LRP6):c.875del (p.Gly292fs)",
+  "NM_002336.3(LRP6):c.874_875del (p.Gly292fs)"
+ ],
+ "n_other_plp_at_canonical_splice_sites": 0,
+ "variant_record": {
+  "accession": "VCV001199176",
+  "classification": "Pathogenic",
+  "review_status": "criteria provided, single submitter",
+  "n_submitters": 1,
+  "submitters": "Center of Excellence in Precision Medicine and Digital Health (CEPMDH), Faculty of Dentistry, Chulalongkorn University"
+ },
+ "pmids_cited_by_submitters": [
+  "24203697",
+  "25741868",
+  "26387593",
+  "28492532"
+ ]
+}

@@ -100,7 +100,8 @@ def figure3(cfg, info):
         col = palette["E"] if name.startswith("E") and name[1:].isdigit() else palette.get(name, GREY)
         b.add_patch(Rectangle((s, 0.02), e - s, 0.28, fc=col, ec="white", lw=0.6))
         if e - s > 60:
-            b.text((s + e) / 2, 0.16, name, ha="center", va="center", fontsize=6.5,
+            shown = f"P{name}" if (name.startswith("E") and name[1:].isdigit()) else name
+            b.text((s + e) / 2, 0.16, shown, ha="center", va="center", fontsize=6.5,
                    color="white", fontweight="bold")
     d0, d1 = cons["residues_removed"][0], cons["residues_removed"][-1]
     b.add_patch(Rectangle((d0, -0.02), d1 - d0, 0.36, fc="none", ec=RED, lw=1.6))
@@ -133,7 +134,7 @@ def figure3(cfg, info):
 
     # (d) distance to every partner
     d = fig.add_subplot(gs[2, 1])
-    _ax(d, "Distance to the nearest binding partner", xlabel="closest approach (A)")
+    _ax(d, "Distance to the nearest binding partner", xlabel="closest approach (Å)")
     _tag(fig, d, "d")
     iface = pd.read_csv(cfg.results("deletion_interface_check.csv"))
     cap = float(cfg["features"]["interface_max_dist_a"])
@@ -147,13 +148,13 @@ def figure3(cfg, info):
     d.barh(y, iface.plot_d, color=[GREY if b_ else BLUE for b_ in iface.beyond_recorded_range.astype(bool)],
            height=0.55)
     d.set_yticks(y, [names.get(p, p) for p in iface.partner])
-    d.axvline(5, color=RED, lw=1.1, ls="--")
-    d.text(5.3, -0.50, "5 A contact threshold", fontsize=6, color=RED, ha="left", va="center")
+    d.axvline(8, color=RED, lw=1.1, ls="--")
+    d.text(8.3, len(iface) - 0.45, "8 Å contact threshold", fontsize=6, color=RED, ha="left", va="center")
     for yi, val, beyond in zip(y, iface.plot_d, iface.beyond_recorded_range.astype(bool)):
         d.text(val + 0.6, yi, f">{val:.0f}" if beyond else f"{val:.0f}", va="center", fontsize=6.5, color=INK2)
     d.set_xlim(0, cap * 1.25)
     d.set_ylim(-0.6, len(iface) - 0.15)
-    note = (f"nearest partner atom {iface.closest_approach_a.min():.1f} A; "
+    note = (f"nearest partner atom {iface.closest_approach_a.min():.1f} Å; "
             f"{len(iface)} of {len(iface) + len(unresolved)} partners assessable"
             + (f"\nnot modelled with the block: {', '.join(names.get(u, u) for u in unresolved)}"
                if unresolved else ""))
@@ -256,14 +257,14 @@ def figure4(cfg, info):
 
     # (e) how the module packs against the propeller
     e = axes[2, 0]
-    _ax(e, "The module packs against the propeller", xlabel="residue of E1 contacted")
+    _ax(e, "The module packs against the propeller", xlabel="residue of propeller 1 contacted")
     _tag(fig, e, "e")
     cp = pack["contact_positions"]
     e.hist(cp, bins=max(8, len(set(cp)) // 2), color=GREEN, rwidth=0.9)
-    e.set_ylabel("contacts")
+    e.set_ylabel("contacted residues per bin")
     e.text(0.5, -0.46, f"{pack['heavy_atom_contacts_within_4.5A']} heavy-atom contacts with "
                        f"{pack['contacting_residues_in_rest']} residues;\n"
-                       f"{pack['buried_surface_area_a2']:.0f} A\u00b2 buried "
+                       f"{pack['buried_surface_area_a2']:.0f} \u00c5\u00b2 buried "
                        f"({pack['fraction_of_module_surface_buried']:.0%} of the module surface)",
            transform=e.transAxes, ha="center", fontsize=6.5, color=INK2, style="italic")
 
@@ -300,19 +301,24 @@ def figure5(cfg):
     ev = pd.read_csv(cfg.results("acmg_evidence.csv"))
     site = read_json(cfg.results("variant_site_gnomad.json"))
     cons = read_json(cfg.results("deletion_consequence.json"))
-    fig = plt.figure(figsize=(7.2, 3.6))
-    gs = fig.add_gridspec(1, 2, width_ratios=[1.35, 1.0], wspace=0.45)
+    fig = plt.figure(figsize=(7.2, 4.3))
+    gs = fig.add_gridspec(1, 2, width_ratios=[1.25, 1.0], wspace=0.40)
 
     # (a) PVS1 decision path, as the tree is written (Abou Tayoun et al. 2018)
-    a = fig.add_subplot(gs[0, 0]); _ax(a, "PVS1 decision path (Abou Tayoun 2018)", grid=False)
+    a = fig.add_subplot(gs[0, 0]); _ax(a, "PVS1 decision path", grid=False)
     _tag(fig, a, "a")
     a.axis("off"); a.set_xlim(0, 10); a.set_ylim(0, 10.6)
     n_plp = next(c["value"] for c in cls["critical_region_criteria"] if "pathogenic" in c["criterion"])
+    expt = next(c for c in cls["critical_region_criteria"] if "experimental" in c["criterion"])
+    n_lof = cls.get("exon_lof_observed_in_gnomad", site["exon_lof_count"])
     steps = [
         ("Canonical site; exon 5 skipped" + (" (RNA)" if cfg["splice_variant"].get("rna_confirmed", True) else " (predicted)"), "yes"),
         ("Frameshift with NMD?", "no"),
-        (f"Critical region shown? (P/LP {n_plp}, assays 0)", "no"),
-        (f"Exon 5 LoF common? (n={site['exon_lof_count']}, max AF {site['exon_lof_max_af']:.0e})", "no"),
+        (f"Critical region shown? (P/LP variants {n_plp}; experiments "
+         f"{expt.get('studies_reported', 0)}, proving it {expt['value']})",
+         "yes" if cls["critical_region"] else "no"),
+        (f"Exon 5 LoF common? (n={n_lof}, max AF {site['exon_lof_max_af']:.0e})",
+         "yes" if site.get("exon_lof_common") else "no"),
         (f"Removes >10% of protein? ({cons['percent_of_protein_lost']}%)", "no"),
     ]
     y = 9.9
@@ -320,7 +326,12 @@ def figure5(cfg):
         a.add_patch(FancyBboxPatch((0.2, y - 0.55), 9.0, 0.85,
                                    boxstyle="round,pad=0.05,rounding_size=0.12",
                                    fc="#eef4fd", ec=BLUE, lw=1.0))
-        a.text(0.45, y - 0.12, text, fontsize=6.4, color=INK, va="center")
+        main, _, detail = text.partition(" (")
+        if len(detail) > 8:                      # the numbers go on a second, smaller line
+            a.text(0.45, y + 0.03, main, fontsize=6.4, color=INK, va="center")
+            a.text(0.45, y - 0.31, "(" + detail, fontsize=5.3, color=INK2, va="center")
+        else:
+            a.text(0.45, y - 0.12, text, fontsize=6.4, color=INK, va="center")
         a.text(9.05, y - 0.12, ans, fontsize=6.4, color=BLUE, va="center", ha="right", fontweight="bold")
         a.annotate("", xy=(4.7, y - 0.92), xytext=(4.7, y - 0.62),
                    arrowprops=dict(arrowstyle="-|>", color=BLUE, lw=1.0))
@@ -331,28 +342,85 @@ def figure5(cfg):
     a.text(4.7, y - 0.1, f"{pvs1.code} at {pvs1.strength.upper()} ({int(pvs1.points)} points)",
            ha="center", va="center", fontsize=8, color="white", fontweight="bold")
 
-    # (b) evidence points
+    # (b) where the call sits on the point scale, then and now
     b = fig.add_subplot(gs[0, 1])
-    _ax(b, "Evidence points", xlabel="points")
+    _ax(b, "Evidence points: earlier assessment and now", xlabel="points", grid=False)
     _tag(fig, b, "b")
-    counted = ev[(ev.points != 0)].sort_values("points")
-    cols = {"PVS1": ORANGE, "PM2": BLUE, "PP1": GREEN, "PP4": AMBER}
-    yy = np.arange(len(counted))
-    b.barh(yy, counted.points, color=[cols.get(c.split(" ")[0], GREY) for c in counted.code],
-           height=min(0.55, 0.14 * max(len(counted), 2)))
-    b.set_ylim(-0.6, len(counted) - 0.4)
-    b.set_yticks(yy, [f"{r.code.replace(' (RNA)', '')} {r.strength}" for r in counted.itertuples()])
-    for yi, p in zip(yy, counted.points):
-        b.text(p + 0.1, yi, str(int(p)), va="center", fontsize=7, color=INK2)
-    b.axvline(0, color="#bbbbbb", lw=0.8)
-    b.axvline(6, color=RED, lw=0.9, ls="--")
-    b.text(6.1, len(counted) - 0.55, "likely\npathogenic", fontsize=6, color=RED, va="top")
-    b.set_xlim(0, 7.5)
-    alt = cls["sensitivity_pm2_moderate"]
-    b.text(0.5, -0.26, f"total {cls['total_points']} points: {cls['classification']}\n"
-                       f"(with PM2 at moderate: {alt['total_points']} points, {alt['classification']})",
-           transform=b.transAxes, ha="center", fontsize=7.2, color=INK, fontweight="bold")
+
+    now = int(cls["total_points"])
+    # the criteria behind the group's earlier pathogenic assessment are an input
+    # (config.yaml, splice_variant.earlier_assessment); the public ClinVar record lists none
+    earlier = cfg["splice_variant"].get("earlier_assessment") or {}
+    from .acmg import POINTS as _PTS
+    cols = {"PVS1": ORANGE, "PM2": BLUE}
+    prior = [(f"{code} {st.replace('_', ' ')}", _PTS[st], cols.get(code, GREY)) for code, st in earlier.items()]
+    prior_total = sum(p for _, p, _ in prior)
+    counted = ev[(ev.points != 0)].sort_values("points", ascending=False)
+    nowbars = [(f"{r.code.replace(' (RNA)', '')} {r.strength}", int(r.points),
+                cols.get(r.code.split(" ")[0], GREY)) for r in counted.itertuples()]
+    scen = [x for x in cls["sensitivity_scenarios"] if not x["is_the_call"]]
+
+    xmax = 13.0
+    y_low = -0.62 - 0.36 * len(scen) - 0.02
+    b.set_xlim(0, xmax); b.set_ylim(y_low, 1.95); b.set_yticks([])
+    for spine in ("left", "right", "top"):
+        b.spines[spine].set_visible(False)
+    # classification bands
+    for lo, hi, col, lab in ((0, 5.999, "#eef0f2", "uncertain significance"),
+                             (6, 9.999, "#fdf0dc", "likely pathogenic"),
+                             (10, xmax, "#fbe3e1", "pathogenic")):
+        b.axvspan(lo, min(hi, xmax), color=col, lw=0, zorder=0)
+    b.text(3.0, 1.82, "VUS", fontsize=6.4, color=INK2, ha="center", va="center")
+    b.text(8.0, 1.82, "likely path.", fontsize=6.4, color="#a8761d", ha="center", va="center")
+    b.text(11.5, 1.82, "path.", fontsize=6.4, color=RED, ha="center", va="center")
+    for x in (6, 10):
+        b.axvline(x, color="#c9c9c9", lw=0.8, ls="--", zorder=1)
+
+    def stack(y, parts, label, total, bold):
+        left = 0.0
+        for name, pts, col in parts:
+            b.barh(y, pts, left=left, height=0.42, color=col, lw=0.6,
+                   edgecolor="white", zorder=3)
+            if pts >= 2:
+                b.text(left + pts / 2, y, name.split()[0], ha="center", va="center",
+                       fontsize=5.9, color="white", fontweight="bold", zorder=4)
+            left += pts
+        b.text(left + 0.25, y, f"{total}", va="center", fontsize=7.4,
+               color=INK, fontweight="bold", zorder=4)
+        b.text(0.0, y + 0.40, label, va="bottom", fontsize=6.2,
+               color=INK, fontweight="bold" if bold else "normal", zorder=4)
+
+    if prior:
+        stack(1.05, prior, "Earlier assessment: " + " + ".join(
+            n if n.startswith("PVS1") else n.split()[0] for n, _, _ in prior), prior_total, False)
+    stack(0.10, nowbars, "This study", now, True)
+
+    # every sensitivity scenario as a marker on the same scale
+    b.text(0.0, -0.30, "sensitivity scenarios", va="center", fontsize=6.4,
+           color=INK2, style="italic")
+    for k, x in enumerate(scen):
+        y = -0.62 - 0.36 * k
+        same = x["classification"] == cls["classification"]
+        b.plot([x["points"]], [y], marker="D", ms=4.2, color=INK2 if same else "#a8761d", zorder=4)
+        b.text(x["points"] + 0.3, y, f"{x['points']}   PVS1 {x['pvs1']}, PM2 {x['pm2']}", va="center",
+               fontsize=5.8, color=INK2 if same else "#7a5210",
+               fontweight="normal" if same else "bold")
+    b.set_xticks([0, 2, 4, 6, 8, 10, 12])
+    summ = cls["sensitivity_summary"]
+    n_all = summ["n_scenarios"]
+    if summ["scenarios_with_another_classification"]:
+        o = summ["scenarios_with_another_classification"]
+        note = (f"{summ['n_same_classification_as_call']} of {n_all} scenarios: "
+                f"{cls['classification'].lower()};\n" +
+                "; ".join(f"{x['classification'].lower()} only with PVS1 {x['pvs1']} and PM2 {x['pm2']}"
+                          for x in o))
+    else:
+        note = f"all {n_all} scenarios: {cls['classification'].lower()}"
+    b.text(0.5, -0.20, note, transform=b.transAxes, ha="center", va="top", fontsize=6.6,
+           color=INK, fontweight="bold")
+
     out = cfg.results("figures", "Figure5_acmg.png")
+    out.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out, bbox_inches="tight", facecolor="white")
     fig.savefig(out.with_suffix(".pdf"), bbox_inches="tight", facecolor="white")
     plt.close(fig)

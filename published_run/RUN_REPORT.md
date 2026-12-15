@@ -1,6 +1,6 @@
 # LRP6 c.845-1G>A: run report
 
-Generated 2026-12-02 00:48 from this run's output files.
+Generated 2026-12-15 03:24 from this run's output files.
 
 ## 1. Molecular consequence
 
@@ -49,7 +49,17 @@ Partners that appear only in structures that do not model the block could not be
 - 12-12184112-C-T present in gnomAD: False
 - Depth: exomes 32.0x (97% >20x), genomes 32.1x (98% >20x)
 - 11 variants within 8 bp, exome AN 1,459,690 to 1,461,022
-- Exon 5 pLoF in gnomAD: 5, max AF 6.6e-06
+- Exon 5 pLoF listed in gnomAD: 5, of which 4 have an allele count above zero; max AF 6.6e-06
+
+## 5b. ClinVar in the skipped exon
+
+- Query `12[chr] AND 12183955:12184136[chrpos38]`, run 2026-12-14: 20 records, 16 in the exon
+- In the exon: 8 missense, 0 in-frame insertions or deletions; by classification {'Uncertain significance': 9, 'Benign': 2, 'Likely benign': 2, 'Likely pathogenic': 1, 'Pathogenic': 1, 'Conflicting classifications of pathogenicity': 1}
+- Pathogenic or likely pathogenic and non-truncating, in the exon: **0**
+- Pathogenic or likely pathogenic and truncating, in the exon: 2 (NM_002336.3(LRP6):c.875del (p.Gly292fs); NM_002336.3(LRP6):c.874_875del (p.Gly292fs))
+- Other pathogenic or likely pathogenic records at the exon's canonical splice sites: 0
+- The variant's own record VCV001199176: Pathogenic (criteria provided, single submitter), 1 submitter: Center of Excellence in Precision Medicine and Digital Health (CEPMDH), Faculty of Dentistry, Chulalongkorn University
+- Papers cited by submitters for records in this window (PubMed IDs): 24203697, 25741868, 26387593, 28492532
 
 ## 6. Molecular dynamics
 
@@ -72,11 +82,29 @@ The deleted model is propeller 1 alone (residues 20-281), compared with propelle
 - **Classification: Uncertain significance**
 - With PM2 at moderate: 4 points, Uncertain significance
 
+Sensitivity scenarios:
+
+| PVS1 | basis | PM2 | points | classification |
+|---|---|---|---|---|
+| moderate | as called | supporting | 3 | Uncertain significance (the call) |
+| moderate | as called | moderate | 4 | Uncertain significance |
+| supporting | one step lower | supporting | 2 | Uncertain significance |
+| supporting | one step lower | moderate | 3 | Uncertain significance |
+| strong | if the region is taken as critical | supporting | 5 | Uncertain significance |
+| strong | if the region is taken as critical | moderate | 6 | Likely pathogenic |
+
+5 of 6 scenarios give the classification of the call; points range 2 to 6.
+
 Critical-region criteria (Abou Tayoun et al. 2018):
 
 - pathogenic or likely pathogenic non-truncating variants in the region (ClinVar): 0 (not met)
-- experimental evidence of a critical role (protein-level assays): 0 (not met)
+- experimental evidence proving a critical role of the domain: 0 (not met); experiments reported 2, with an abnormal result 2
 - region contacts a binding partner within 8 A in an experimental structure: 0 (not met)
+
+Published experiments bearing on the region (inputs/region_functional_evidence.csv):
+
+- E1: p.Tyr306His (LRP6). TCF/LEF-1 (TOPFLASH) and JNK-AP1 luciferase reporter assays in transfected HEK293T cells, with a western blot for expression. Canonical WNT reporter activity lower than wild type (P < 0.05), less inhibition of JNK-AP1 signalling, protein expression comparable with wild type. Allache et al. 2014, Hum Mol Genet 23:1687-99, doi:10.1093/hmg/ddt558. Proves a critical role of the domain: no. One missense substitution of uncertain significance, tested by over-expression in a single study. It shows that a change inside the module can lower signalling. It is not a pathogenic non-truncating variant and it does not test loss of the module, so it does not prove a critical role of the domain. Read from: full text.
+- E2: beta-propeller expressed without the EGF repeat that follows it (LpR2 (Drosophila LDL receptor family)). Secretion of domain constructs from Drosophila S2 cells, with and without the chaperone Boca. The propeller alone did not mature through the secretory pathway; the propeller together with its adjacent EGF repeat did, and this depended on Boca. Culi, Springer and Mann 2004, EMBO J, doi:10.1038/sj.emboj.7600132. Proves a critical role of the domain: no. Shows for a related receptor that a YWTD beta-propeller needs the EGF repeat that follows it in order to mature. It was not tested for LRP6 propeller 1, and in the variant receptor propeller 1 is followed directly by the second propeller-EGF unit, which the experiment does not address. Read from: full text.
 
 Structural context, reported but not used for the call:
 

@@ -117,8 +117,13 @@ def run(cfg, window_bp: int = 8) -> dict:
         "exome_an_max_within_window": max(ex_an) if ex_an else None,
         "genome_an_within_window": ge_an,
         "skipped_exon": site["exon"],
+        "skipped_exon_g_start": min(site["exon_g_start"], site["exon_g_end"]),
+        "skipped_exon_g_end": max(site["exon_g_start"], site["exon_g_end"]),
         "exon_lof_variants": lof,
         "exon_lof_count": len(lof),
+        # gnomAD lists a variant even when every carrier genotype failed its filters, so the
+        # allele count can be zero; such a variant was not observed and is counted apart
+        "exon_lof_observed_count": sum(1 for v in lof if v["ac"] > 0),
         "exon_lof_max_af": max((v["af"] for v in lof), default=0.0),
         "exon_lof_common_threshold": common_af,
         "exon_lof_common": any(v["af"] >= common_af for v in lof),

@@ -27,7 +27,7 @@ def figure7(cfg):
     summ = read_json(cfg.results("deletion_md_summary.json"))
     per = summ.get("rmsf_per_residue")
     fig = plt.figure(figsize=(7.2, 6.4))
-    gs = fig.add_gridspec(3, 4, height_ratios=[1.1, 0.9, 1.0], hspace=0.95, wspace=0.65)
+    gs = fig.add_gridspec(3, 4, height_ratios=[1.1, 0.9, 1.0], hspace=0.95, wspace=1.05)
     rng = np.random.default_rng(0)
 
     # (a) every replica, both systems
@@ -76,10 +76,21 @@ def figure7(cfg):
         c.plot(r, per["WT"], color=BLUE, lw=1.1, label="wild type, residues 20-324")
         c.plot(r, per["DEL"], color=ORANGE, lw=1.1, label="truncated at 281")
         pack = read_json(cfg.results("deletion_module_packing.json"))
-        for pos in pack["contact_positions"]:
-            c.axvline(pos, color=GREEN, lw=0.7, alpha=0.28, zorder=0)
-        c.plot([], [], color=GREEN, lw=2, alpha=0.5, label="residues the module covered")
-        c.legend(frameon=False, ncol=3, fontsize=6.5, loc="upper left")
+        cps = sorted(set(int(x) for x in pack["contact_positions"]))
+        runs, lo, prev = [], cps[0], cps[0]
+        for x in cps[1:]:
+            if x - prev > 2:
+                runs.append((lo, prev)); lo = x
+            prev = x
+        runs.append((lo, prev))
+        for lo, hi in runs:
+            c.axvspan(lo - 0.8, hi + 0.8, color=GREEN, alpha=0.22, lw=0, zorder=0)
+        from matplotlib.patches import Patch
+        _band = Patch(facecolor=GREEN, alpha=0.28, edgecolor="none",
+                      label="residues the module covered")
+        h, l = c.get_legend_handles_labels()
+        c.legend(h + [_band], l + ["residues the module covered"],
+                 frameon=False, ncol=3, fontsize=6.5, loc="upper left")
 
     out = cfg.results("figures", "Figure7_md.png")
     fig.savefig(out, bbox_inches="tight", facecolor="white", dpi=200)

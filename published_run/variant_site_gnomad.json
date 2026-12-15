@@ -106,6 +106,8 @@
   152250
  ],
  "skipped_exon": 5,
+ "skipped_exon_g_start": 12183980,
+ "skipped_exon_g_end": 12184111,
  "exon_lof_variants": [
   {
    "variant_id": "12-12183987-G-T",
@@ -149,6 +151,7 @@
   }
  ],
  "exon_lof_count": 5,
+ "exon_lof_observed_count": 4,
  "exon_lof_max_af": 6.574621959237344e-06,
  "exon_lof_common_threshold": 0.001,
  "exon_lof_common": false

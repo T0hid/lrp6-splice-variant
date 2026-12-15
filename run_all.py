@@ -6,8 +6,8 @@
     python run_all.py --stage acmg       # one stage
     python run_all.py --quick            # very short MD, to test the setup
 
-Stages: check, download, variants, features, deletion, site, md, reanalyse,
-mdstats, acmg, figures, report. Settings are in config.yaml. The MD stage uses a
+Stages: check, download, variants, features, deletion, site, clinvar_region, md,
+reanalyse, mdstats, acmg, figures, report. Settings are in config.yaml. The MD stage uses a
 GPU through OpenMM when one is available; on CPU it takes many hours.
 """
 
@@ -30,8 +30,8 @@ CORE = ["numpy", "pandas", "scipy", "Bio", "requests", "yaml", "matplotlib", "ge
 # Needed only by the molecular dynamics stage; everything else runs without them.
 MD_ONLY = ["openmm", "pdbfixer", "mdtraj"]
 REQUIRED = CORE + MD_ONLY
-STAGES = ["check", "download", "variants", "features", "deletion", "site", "md", "reanalyse",
-          "mdstats", "acmg", "figures", "report"]
+STAGES = ["check", "download", "variants", "features", "deletion", "site", "clinvar_region", "md",
+          "reanalyse", "mdstats", "acmg", "figures", "report"]
 
 
 # ---------------------------------------------------------------- environment
@@ -163,8 +163,30 @@ def write_report(cfg) -> Path:
               f"genomes {cov['genome']['mean_depth']}x ({cov['genome']['fraction_over_20x']:.0%} >20x)",
               f"- {site['variants_within_window']} variants within {site['window_bp']} bp, exome AN "
               f"{site['exome_an_min_within_window']:,} to {site['exome_an_max_within_window']:,}",
-              f"- Exon {site['skipped_exon']} pLoF in gnomAD: {site['exon_lof_count']}, max AF "
-              f"{site['exon_lof_max_af']:.1e}", ""]
+              f"- Exon {site['skipped_exon']} pLoF listed in gnomAD: {site['exon_lof_count']}, of which "
+              f"{site.get('exon_lof_observed_count', sum(1 for v in site['exon_lof_variants'] if v['ac'] > 0))} "
+              f"have an allele count above zero; max AF {site['exon_lof_max_af']:.1e}", ""]
+    cvr = load("clinvar_region_summary.json")
+    L += ["## 5b. ClinVar in the skipped exon", ""]
+    if cvr:
+        vr = cvr.get("variant_record") or {}
+        L += [f"- Query `{cvr['query']}`, run {cvr['queried']}: {cvr['n_records']} records, "
+              f"{cvr['n_records_in_exon']} in the exon",
+              f"- In the exon: {cvr['n_missense_in_exon']} missense, {cvr['n_inframe_indel_in_exon']} in-frame "
+              f"insertions or deletions; by classification {cvr['in_exon_by_classification']}",
+              f"- Pathogenic or likely pathogenic and non-truncating, in the exon: "
+              f"**{cvr['n_plp_non_truncating_in_exon']}**",
+              f"- Pathogenic or likely pathogenic and truncating, in the exon: {cvr['n_plp_truncating_in_exon']} "
+              f"({'; '.join(cvr['plp_truncating_in_exon']) or 'none'})",
+              f"- Other pathogenic or likely pathogenic records at the exon's canonical splice sites: "
+              f"{cvr['n_other_plp_at_canonical_splice_sites']}"]
+        if vr:
+            L += [f"- The variant's own record {vr['accession']}: {vr['classification']} "
+                  f"({vr['review_status']}), {vr['n_submitters']} submitter: {vr['submitters']}"]
+        L += [f"- Papers cited by submitters for records in this window (PubMed IDs): "
+              f"{', '.join(cvr['pmids_cited_by_submitters']) or 'none'}", ""]
+    else:
+        L += ["Not run yet. `python run_all.py --stage clinvar_region`", ""]
     L += ["## 6. Molecular dynamics", ""]
     if mdst:
         L += [f"{mdst['n_replicas']['WT']} and {mdst['n_replicas']['DEL']} replicas of "
@@ -190,9 +212,27 @@ def write_report(cfg) -> Path:
               f"- **Classification: {acmg_c['classification']}**",
               f"- With PM2 at moderate: {acmg_c['sensitivity_pm2_moderate']['total_points']} points, "
               f"{acmg_c['sensitivity_pm2_moderate']['classification']}", "",
-              "Critical-region criteria (Abou Tayoun et al. 2018):", ""]
+              "Sensitivity scenarios:", "",
+              "| PVS1 | basis | PM2 | points | classification |", "|---|---|---|---|---|"]
+        L += [f"| {x['pvs1']} | {x['pvs1_basis']} | {x['pm2']} | {x['points']} | "
+              f"{x['classification']}{' (the call)' if x['is_the_call'] else ''} |"
+              for x in acmg_c.get("sensitivity_scenarios", [])]
+        ss = acmg_c.get("sensitivity_summary") or {}
+        if ss:
+            L += ["", f"{ss['n_same_classification_as_call']} of {ss['n_scenarios']} scenarios give the "
+                      f"classification of the call; points range {ss['points_min']} to {ss['points_max']}."]
+        L += ["", "Critical-region criteria (Abou Tayoun et al. 2018):", ""]
         L += [f"- {c['criterion']}: {c['value']} ({'met' if c['met'] else 'not met'})"
+              + (f"; experiments reported {c['studies_reported']}, with an abnormal result "
+                 f"{c['studies_with_abnormal_result']}" if "studies_reported" in c else "")
               for c in acmg_c.get("critical_region_criteria", [])]
+        studies = acmg_c.get("experimental_evidence_on_region") or []
+        if studies:
+            L += ["", "Published experiments bearing on the region (inputs/region_functional_evidence.csv):", ""]
+            L += [f"- {e['evidence_id']}: {e['subject']} ({e['protein']}). {e['assay']}. {e['finding']}. "
+                  f"{e['source']}, doi:{e['doi']}. Proves a critical role of the domain: "
+                  f"{e['establishes_critical_region']}. {e['reason']} Read from: {e['read_from']}."
+                  for e in studies]
         L += ["", "Structural context, reported but not used for the call:", ""]
         L += [f"- {x}" for x in acmg_c.get("structural_context_not_used", [])]
     L += ["", "## 8. Files", "",
@@ -219,6 +259,8 @@ def main(argv=None):
     ap.add_argument("--md-replicas", type=int, default=None)
     ap.add_argument("--md-ns", type=float, default=None, help="production nanoseconds per replica")
     ap.add_argument("--stage", choices=STAGES, default=None, help="run one stage only")
+    ap.add_argument("--figure", type=int, choices=[3, 4, 5, 6, 7], default=None,
+                    help="with --stage figures, draw only this figure")
     ap.add_argument("--install", action="store_true", help="pip install anything missing")
     args = ap.parse_args(argv)
 
@@ -286,6 +328,10 @@ def main(argv=None):
             banner(n, "gnomAD evidence at the variant site")
             from lrp6vs import site
             site.run(cfg)
+        elif stage == "clinvar_region":
+            banner(n, "ClinVar records in the skipped exon")
+            from lrp6vs import clinvar_region
+            clinvar_region.run(cfg)
         elif stage == "mdstats":
             if not cfg.results("deletion_md_runs.csv").exists():
                 LOG.warning("MD statistics skipped: no deletion_md_runs.csv yet")
@@ -298,11 +344,22 @@ def main(argv=None):
             acmg.classify(cfg, family=cfg["splice_variant"].get("family"))
         elif stage == "figures":
             banner(n, "figures")
+            from lrp6vs import figure6_struct, figures_md
+            only = args.figure
+            if only == 5:                       # needs only the classification outputs
+                figures_paper.figure5(cfg)
+                continue
             info = load_protein(cfg)
-            figures_paper.all_figures(cfg, info)
-            render3d.run(cfg)
-            from lrp6vs import figures_md
-            figures_md.figure7(cfg)
+            if only is None:
+                figures_paper.all_figures(cfg, info)
+            elif only == 3:
+                figures_paper.figure3(cfg, info)
+            elif only == 4:
+                figures_paper.figure4(cfg, info)
+            if only in (None, 6):
+                figure6_struct.figure6(cfg, info)
+            if only in (None, 7):
+                figures_md.figure7(cfg)
         elif stage == "report":
             banner(n, "run report")
             out = write_report(cfg)

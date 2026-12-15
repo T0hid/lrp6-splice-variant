@@ -6,12 +6,16 @@
   {
    "criterion": "pathogenic or likely pathogenic non-truncating variants in the region (ClinVar)",
    "met": false,
-   "value": 0
+   "value": 0,
+   "basis": "every missense and in-frame record in the exon, ClinVar queried 2026-12-14"
   },
   {
-   "criterion": "experimental evidence of a critical role (protein-level assays)",
+   "criterion": "experimental evidence proving a critical role of the domain",
    "met": false,
-   "value": 0
+   "value": 0,
+   "studies_reported": 2,
+   "studies_with_abnormal_result": 2,
+   "basis": "inputs/region_functional_evidence.csv"
   },
   {
    "criterion": "region contacts a binding partner within 8 A in an experimental structure",
@@ -37,5 +41,131 @@
   "total_points": 4,
   "classification": "Uncertain significance"
  },
+ "sensitivity_scenarios": [
+  {
+   "label": "PVS1 moderate (as called), PM2 supporting",
+   "pvs1": "moderate",
+   "pvs1_basis": "as called",
+   "pm2": "supporting",
+   "points": 3,
+   "classification": "Uncertain significance",
+   "is_the_call": true
+  },
+  {
+   "label": "PVS1 moderate (as called), PM2 moderate",
+   "pvs1": "moderate",
+   "pvs1_basis": "as called",
+   "pm2": "moderate",
+   "points": 4,
+   "classification": "Uncertain significance",
+   "is_the_call": false
+  },
+  {
+   "label": "PVS1 supporting (one step lower), PM2 supporting",
+   "pvs1": "supporting",
+   "pvs1_basis": "one step lower",
+   "pm2": "supporting",
+   "points": 2,
+   "classification": "Uncertain significance",
+   "is_the_call": false
+  },
+  {
+   "label": "PVS1 supporting (one step lower), PM2 moderate",
+   "pvs1": "supporting",
+   "pvs1_basis": "one step lower",
+   "pm2": "moderate",
+   "points": 3,
+   "classification": "Uncertain significance",
+   "is_the_call": false
+  },
+  {
+   "label": "PVS1 strong (if the region is taken as critical), PM2 supporting",
+   "pvs1": "strong",
+   "pvs1_basis": "if the region is taken as critical",
+   "pm2": "supporting",
+   "points": 5,
+   "classification": "Uncertain significance",
+   "is_the_call": false
+  },
+  {
+   "label": "PVS1 strong (if the region is taken as critical), PM2 moderate",
+   "pvs1": "strong",
+   "pvs1_basis": "if the region is taken as critical",
+   "pm2": "moderate",
+   "points": 6,
+   "classification": "Likely pathogenic",
+   "is_the_call": false
+  }
+ ],
+ "sensitivity_summary": {
+  "n_scenarios": 6,
+  "n_same_classification_as_call": 5,
+  "points_min": 2,
+  "points_max": 6,
+  "scenarios_with_another_classification": [
+   {
+    "label": "PVS1 strong (if the region is taken as critical), PM2 moderate",
+    "pvs1": "strong",
+    "pvs1_basis": "if the region is taken as critical",
+    "pm2": "moderate",
+    "points": 6,
+    "classification": "Likely pathogenic",
+    "is_the_call": false
+   }
+  ]
+ },
+ "experimental_evidence_on_region": [
+  {
+   "evidence_id": "E1",
+   "level": "variant",
+   "protein": "LRP6",
+   "subject": "p.Tyr306His",
+   "assay": "TCF/LEF-1 (TOPFLASH) and JNK-AP1 luciferase reporter assays in transfected HEK293T cells, with a western blot for expression",
+   "result": "abnormal",
+   "finding": "Canonical WNT reporter activity lower than wild type (P < 0.05), less inhibition of JNK-AP1 signalling, protein expression comparable with wild type",
+   "source": "Allache et al. 2014, Hum Mol Genet 23:1687-99",
+   "pmid": "24203697",
+   "doi": "10.1093/hmg/ddt558",
+   "direct_evidence_in_lrp6": "yes",
+   "establishes_critical_region": "no",
+   "reason": "One missense substitution of uncertain significance, tested by over-expression in a single study. It shows that a change inside the module can lower signalling. It is not a pathogenic non-truncating variant and it does not test loss of the module, so it does not prove a critical role of the domain.",
+   "read_from": "full text"
+  },
+  {
+   "evidence_id": "E2",
+   "level": "domain",
+   "protein": "LpR2 (Drosophila LDL receptor family)",
+   "subject": "beta-propeller expressed without the EGF repeat that follows it",
+   "assay": "Secretion of domain constructs from Drosophila S2 cells, with and without the chaperone Boca",
+   "result": "abnormal",
+   "finding": "The propeller alone did not mature through the secretory pathway; the propeller together with its adjacent EGF repeat did, and this depended on Boca",
+   "source": "Culi, Springer and Mann 2004, EMBO J",
+   "pmid": "15014448",
+   "doi": "10.1038/sj.emboj.7600132",
+   "direct_evidence_in_lrp6": "no",
+   "establishes_critical_region": "no",
+   "reason": "Shows for a related receptor that a YWTD beta-propeller needs the EGF repeat that follows it in order to mature. It was not tested for LRP6 propeller 1, and in the variant receptor propeller 1 is followed directly by the second propeller-EGF unit, which the experiment does not address.",
+   "read_from": "full text"
+  }
+ ],
+ "clinvar_region": {
+  "queried": "2026-12-14",
+  "query": "12[chr] AND 12183955:12184136[chrpos38]",
+  "n_records_in_exon": 16,
+  "n_missense_in_exon": 8,
+  "n_inframe_indel_in_exon": 0,
+  "n_plp_non_truncating_in_exon": 0,
+  "n_plp_truncating_in_exon": 2,
+  "n_other_plp_at_canonical_splice_sites": 0,
+  "variant_record": {
+   "accession": "VCV001199176",
+   "classification": "Pathogenic",
+   "review_status": "criteria provided, single submitter",
+   "n_submitters": 1,
+   "submitters": "Center of Excellence in Precision Medicine and Digital Health (CEPMDH), Faculty of Dentistry, Chulalongkorn University"
+  }
+ },
+ "exon_lof_listed_in_gnomad": 5,
+ "exon_lof_observed_in_gnomad": 4,
  "points_needed_for_likely_pathogenic": 3
 }
