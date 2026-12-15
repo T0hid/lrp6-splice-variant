@@ -1,6 +1,6 @@
 # LRP6 c.845-1G>A
 
-Code and outputs for the paper "In-frame skipping of LRP6 exon 5 removes the first EGF-like module: reclassification of a canonical splice-acceptor variant in non-syndromic tooth agenesis".
+Code and outputs for the paper "Splice variant interpretation in LRP6-associated tooth agenesis".
 
 ## Install
 

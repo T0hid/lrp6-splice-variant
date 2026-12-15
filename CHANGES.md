@@ -1,5 +1,9 @@
 # Changes
 
+## 15 December 2026, paper title
+
+- `README.md`, `CITATION.cff`: the paper's new title, "Splice variant interpretation in LRP6-associated tooth agenesis". No code or output changed.
+
 ## 15 December 2026, wording of the evidence table
 
 - `lrp6vs/acmg.py`: three reasons in `acmg_evidence.csv` (Supplementary Table S1) are reworded.
