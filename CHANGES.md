@@ -1,5 +1,14 @@
 # Changes
 
+## 15 December 2026, wording of the evidence table
+
+- `lrp6vs/acmg.py`: three reasons in `acmg_evidence.csv` (Supplementary Table S1) are reworded.
+  PP4 now gives the ClinGen reason (Biesecker et al. 2024): PP4 depends on co-segregation and on
+  the share of cases the gene explains. BS4 says that no affected relative other than the
+  proband is known. The critical-region row no longer points to a file of this repository.
+  "8 A" is written "8 angstroms". Stages `acmg` and `report` were re-run; no number and no
+  classification changed.
+
 ## 15 December 2026, conservation and figures
 
 - `lrp6vs/features_2d.py`, `lrp6vs/deletion.py`: phyloP is read for every residue of the

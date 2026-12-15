@@ -1,6 +1,6 @@
 # LRP6 c.845-1G>A: run report
 
-Generated 2026-12-15 06:03 from this run's output files.
+Generated 2026-12-15 06:40 from this run's output files.
 
 ## 1. Molecular consequence
 
@@ -99,7 +99,7 @@ Critical-region criteria (Abou Tayoun et al. 2018):
 
 - pathogenic or likely pathogenic non-truncating variants in the region (ClinVar): 0 (not met)
 - experimental evidence proving a critical role of the domain: 0 (not met); experiments reported 2, with an abnormal result 2
-- region contacts a binding partner within 8 A in an experimental structure: 0 (not met)
+- region contacts a binding partner within 8 angstroms in an experimental structure: 0 (not met)
 
 Published experiments bearing on the region (inputs/region_functional_evidence.csv):
 

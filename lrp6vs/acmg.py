@@ -124,7 +124,7 @@ def critical_region_evidence(cfg) -> dict:
          "met": n_proving > 0, "value": n_proving,
          "studies_reported": n_reported, "studies_with_abnormal_result": n_abnormal,
          "basis": "inputs/region_functional_evidence.csv"},
-        {"criterion": "region contacts a binding partner within 8 A in an experimental structure",
+        {"criterion": "region contacts a binding partner within 8 angstroms in an experimental structure",
          "met": n_contact > 0, "value": n_contact},
     ]
     studies = [{k: r[k] for k in ("evidence_id", "level", "protein", "subject", "assay", "result",
@@ -248,8 +248,7 @@ def classify(cfg, family: dict | None = None) -> dict:
                     "the region or experimental evidence proving a critical role of the domain. ClinVar "
                     "holds no pathogenic non-truncating variant in residues 282-325"
                     + (f", and none of the {len(studies)} published experiments that bear on the module is "
-                       "judged to prove a critical role, for the reasons given in "
-                       "inputs/region_functional_evidence.csv" if studies else
+                       "judged to prove a critical role" if studies else
                        ", and no experiment on the region is recorded")
                     + ". The sensitivity scenarios give the classification if the region is taken as "
                       "critical. Structural features are reported as context and do not raise PVS1.")
@@ -269,8 +268,9 @@ def classify(cfg, family: dict | None = None) -> dict:
          "Not combined with PVS1 for a canonical splice-site variant (Abou Tayoun et al. 2018)."),
         ("PS2 / PM6", "not applied", "Inherited from the father.", "The variant is not de novo."),
         ("PP4", "not applied", "Non-syndromic tooth agenesis (hypodontia).",
-         "Tooth agenesis is genetically heterogeneous (WNT10A, PAX9, MSX1, AXIN2, EDA and others), "
-         "so the phenotype does not point to a single gene."),
+         "ClinGen guidance couples PP4 to co-segregation evidence, which this family does not "
+         "provide, and scales it to the share of cases that the gene explains, which is low for "
+         "tooth agenesis (WNT10A, PAX9, MSX1, AXIN2, EDA and others) (Biesecker et al. 2024)."),
     ]
     if n_aff < 2:
         not_applied.append(("PP1", "not applied",
@@ -281,9 +281,10 @@ def classify(cfg, family: dict | None = None) -> dict:
                         "tooth agenesis, so one unaffected carrier is not counted against the variant."))
     anc = family.get("affected_noncarriers")
     if anc is None:
-        not_applied.append(("BS4", "not assessed", "Phenotypes of non-carrier relatives not entered.",
-                            "BS4 applies if an affected relative does not carry the variant "
-                            "(splice_variant.family.affected_noncarriers in config.yaml)."))
+        not_applied.append(("BS4", "not assessed",
+                            "No affected relative other than the proband. The sister is reported as "
+                            "unaffected and has not been genotyped.",
+                            "BS4 needs an affected relative who lacks the variant."))
     elif int(anc) == 0:
         not_applied.append(("BS4", "not applied", "No affected relative lacks the variant.",
                             "No evidence of non-segregation."))

@@ -18,7 +18,7 @@
    "basis": "inputs/region_functional_evidence.csv"
   },
   {
-   "criterion": "region contacts a binding partner within 8 A in an experimental structure",
+   "criterion": "region contacts a binding partner within 8 angstroms in an experimental structure",
    "met": false,
    "value": 0
   }
