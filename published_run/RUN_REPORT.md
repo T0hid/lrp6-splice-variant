@@ -1,6 +1,6 @@
 # LRP6 c.845-1G>A: run report
 
-Generated 2026-12-15 06:40 from this run's output files.
+Generated 2026-12-19 04:55 from this run's output files.
 
 ## 1. Molecular consequence
 
@@ -17,6 +17,8 @@ Generated 2026-12-15 06:40 from this run's output files.
 - Disulfide bonds lost: 3 (286-297, 293-308, 310-323)
 - Cysteines removed: 6
 - Unpaired cysteines left behind: none
+- Annotated glycosylation sites inside the block: none
+- N-glycosylation motifs lost at the junction: Asn281 (NAT to NGA; annotated site, UniProt evidence ECO:0000255)
 - Sequence removed: `ATNPCGIDNGGCSHLCLMSPVKPFYQCACPTGVKLLENGKTCKD`
 
 ## 3. Binding partners

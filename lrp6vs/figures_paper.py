@@ -344,17 +344,11 @@ def figure5(cfg):
 
     # (b) where the call sits on the point scale, then and now
     b = fig.add_subplot(gs[0, 1])
-    _ax(b, "Evidence points: earlier assessment and now", xlabel="points", grid=False)
+    _ax(b, "Evidence points and sensitivity scenarios", xlabel="points", grid=False)
     _tag(fig, b, "b")
 
     now = int(cls["total_points"])
-    # the criteria behind the group's earlier pathogenic assessment are an input
-    # (config.yaml, splice_variant.earlier_assessment); the public ClinVar record lists none
-    earlier = cfg["splice_variant"].get("earlier_assessment") or {}
-    from .acmg import POINTS as _PTS
     cols = {"PVS1": ORANGE, "PM2": BLUE}
-    prior = [(f"{code} {st.replace('_', ' ')}", _PTS[st], cols.get(code, GREY)) for code, st in earlier.items()]
-    prior_total = sum(p for _, p, _ in prior)
     counted = ev[(ev.points != 0)].sort_values("points", ascending=False)
     nowbars = [(f"{r.code.replace(' (RNA)', '')} {r.strength}", int(r.points),
                 cols.get(r.code.split(" ")[0], GREY)) for r in counted.itertuples()]
@@ -362,7 +356,7 @@ def figure5(cfg):
 
     xmax = 13.0
     y_low = -0.62 - 0.36 * len(scen) - 0.02
-    b.set_xlim(0, xmax); b.set_ylim(y_low, 1.95); b.set_yticks([])
+    b.set_xlim(0, xmax); b.set_ylim(y_low, 1.05); b.set_yticks([])
     for spine in ("left", "right", "top"):
         b.spines[spine].set_visible(False)
     # classification bands
@@ -370,9 +364,9 @@ def figure5(cfg):
                              (6, 9.999, "#fdf0dc", "likely pathogenic"),
                              (10, xmax, "#fbe3e1", "pathogenic")):
         b.axvspan(lo, min(hi, xmax), color=col, lw=0, zorder=0)
-    b.text(3.0, 1.82, "VUS", fontsize=6.4, color=INK2, ha="center", va="center")
-    b.text(8.0, 1.82, "likely path.", fontsize=6.4, color="#a8761d", ha="center", va="center")
-    b.text(11.5, 1.82, "path.", fontsize=6.4, color=RED, ha="center", va="center")
+    b.text(3.0, 0.92, "VUS", fontsize=6.4, color=INK2, ha="center", va="center")
+    b.text(8.0, 0.92, "likely path.", fontsize=6.4, color="#a8761d", ha="center", va="center")
+    b.text(11.5, 0.92, "path.", fontsize=6.4, color=RED, ha="center", va="center")
     for x in (6, 10):
         b.axvline(x, color="#c9c9c9", lw=0.8, ls="--", zorder=1)
 
@@ -390,10 +384,7 @@ def figure5(cfg):
         b.text(0.0, y + 0.40, label, va="bottom", fontsize=6.2,
                color=INK, fontweight="bold" if bold else "normal", zorder=4)
 
-    if prior:
-        stack(1.05, prior, "Earlier assessment: " + " + ".join(
-            n if n.startswith("PVS1") else n.split()[0] for n, _, _ in prior), prior_total, False)
-    stack(0.10, nowbars, "This study", now, True)
+    stack(0.10, nowbars, "This study: " + " + ".join(n for n, _, _ in nowbars), now, True)
 
     # every sensitivity scenario as a marker on the same scale
     b.text(0.0, -0.30, "sensitivity scenarios", va="center", fontsize=6.4,

@@ -37,11 +37,11 @@ Settings are in `config.yaml`.
 
 The outputs used in the paper are in `published_run/`.
 
-- Skipping exon 5 removes 132 nucleotides in frame. The predicted protein, p.(Ala282_Asp325del), lacks the complete EGF-like 1 module and its three disulfide bonds (2.73% of the protein).
+- Skipping exon 5 removes 132 nucleotides in frame. The predicted protein, p.(Ala282_Asp325del), lacks the complete EGF-like 1 module and its three disulfide bonds (2.73% of the protein). At the new junction, Asn281 loses its N-glycosylation motif (NAT becomes NGA).
 - The variant is absent from gnomAD v4; mean depth at the site is 32x in exomes and genomes.
 - No removed residue lies within 8 Å of any assessable binding partner. The nearest is sclerostin, at 19.1 Å.
 - In 10 ns simulations, propeller 1 keeps its fold without the module (RMSD shift -0.06 Å, 96.8% CI -0.36 to +0.28).
-- ClinVar (queried 14 December 2026) holds no pathogenic or likely pathogenic non-truncating variant in exon 5. Its only pathogenic record at the exon's splice sites is the single-submitter record of this variant.
+- ClinVar (queried 14 December 2026) holds no pathogenic or likely pathogenic non-truncating variant in exon 5.
 - Two published experiments bear on the module and are listed in `inputs/region_functional_evidence.csv`, each with the judgement of whether it proves a critical role and the reason. Neither is judged to.
 - ACMG/AMP: PVS1 at moderate strength and PM2 at supporting strength, 3 points, uncertain significance. Five of six sensitivity scenarios give the same classification (2 to 5 points); PVS1 at strong with PM2 at moderate gives 6 points, likely pathogenic.
 

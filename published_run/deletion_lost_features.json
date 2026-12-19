@@ -36,5 +36,15 @@
  ],
  "n_cysteines_removed": 6,
  "glyco_sites_removed": [],
+ "glyco_motifs_lost_at_junction": [
+  {
+   "asn": 281,
+   "annotated_site": true,
+   "uniprot_evidence": "ECO:0000255",
+   "motif_wild_type": "NAT",
+   "motif_variant": "NGA"
+  }
+ ],
+ "glyco_motifs_gained_at_junction": [],
  "sequence_removed": "ATNPCGIDNGGCSHLCLMSPVKPFYQCACPTGVKLLENGKTCKD"
 }

@@ -126,6 +126,11 @@ def write_report(cfg) -> Path:
               f"({', '.join(f'{a}-{b}' for a, b in lost['disulfides_entirely_lost'])})",
               f"- Cysteines removed: {lost['n_cysteines_removed']}",
               f"- Unpaired cysteines left behind: {lost['orphan_cysteines'] or 'none'}",
+              f"- Annotated glycosylation sites inside the block: {lost['glyco_sites_removed'] or 'none'}",
+              "- N-glycosylation motifs lost at the junction: " + (", ".join(
+                  f"Asn{g['asn']} ({g['motif_wild_type']} to {g['motif_variant']}; "
+                  f"{'annotated site, UniProt evidence ' + g['uniprot_evidence'] if g['annotated_site'] else 'not annotated'})"
+                  for g in lost["glyco_motifs_lost_at_junction"]) or "none"),
               f"- Sequence removed: `{lost['sequence_removed']}`", ""]
     site, mdst = load("variant_site_gnomad.json"), load("deletion_md_stats.json")
     L += ["## 3. Binding partners", ""]

@@ -292,6 +292,22 @@ def test_no_orphan_cysteine_is_left_behind():
     assert paired <= set(lost["cysteines_removed"])
 
 
+
+def test_deletion_breaks_a_motif_at_the_junction():
+    """A kept Asn whose N-x-S/T motif is broken by the residues joined after the block."""
+    from lrp6vs.protein import ProteinInfo, deletion_glyco_change
+    info = ProteinInfo(accession="toy", sequence="AANATGGGGGAAX", glyco_sites={3})
+    lost, gained = deletion_glyco_change(info, set(range(4, 10)))  # AAN + GAAX: N-G-A
+    assert [(g["asn"], g["motif_wild_type"], g["motif_variant"]) for g in lost] == [(3, "NAT", "NGA")]
+    assert gained == []
+
+
+def test_asn281_loses_its_motif():
+    g = published("deletion_lost_features.json")["glyco_motifs_lost_at_junction"]
+    assert [(x["asn"], x["motif_wild_type"], x["motif_variant"], x["annotated_site"]) for x in g] == \
+        [(281, "NAT", "NGA", True)]
+    assert published("deletion_lost_features.json")["glyco_sites_removed"] == []
+
 def test_deleted_region_touches_no_binding_partner():
     import csv
     with open(PUBLISHED / "deletion_interface_check.csv", encoding="utf-8") as fh:

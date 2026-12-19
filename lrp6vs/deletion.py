@@ -13,6 +13,7 @@ import pandas as pd
 import requests
 from Bio.Seq import Seq
 
+from .protein import deletion_glyco_change
 from .structure import scan_pdb_entries
 from .utils import LOG, read_json, require, write_json
 
@@ -135,6 +136,7 @@ def lost_features(cfg, info, residues: list[int]) -> dict:
     ss_lost = [(a, b) for a, b in info.disulfide_pairs if a in rset and b in rset]
     ss_broken = [(a, b) for a, b in info.disulfide_pairs if (a in rset) != (b in rset)]
     cys = [p for p in residues if info.sequence[p - 1] == "C"]
+    motifs_lost, motifs_gained = deletion_glyco_change(info, rset)
     out = {
         "domains_overlapping": domains,
         "disulfides_entirely_lost": ss_lost,
@@ -144,6 +146,8 @@ def lost_features(cfg, info, residues: list[int]) -> dict:
         "cysteines_removed": cys,
         "n_cysteines_removed": len(cys),
         "glyco_sites_removed": sorted(p for p in info.glyco_sites if p in rset),
+        "glyco_motifs_lost_at_junction": motifs_lost,
+        "glyco_motifs_gained_at_junction": motifs_gained,
         "sequence_removed": "".join(info.sequence[p - 1] for p in residues),
     }
     write_json(out, cfg.results("deletion_lost_features.json"))

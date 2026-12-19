@@ -14,6 +14,7 @@ class ProteinInfo:
     domains: dict = field(default_factory=dict)        # name -> (start, end), 1-based inclusive
     disulfide_pairs: list = field(default_factory=list)
     glyco_sites: set = field(default_factory=set)       # annotated N-linked glycosylation (Asn positions)
+    glyco_evidence: dict = field(default_factory=dict)  # Asn position -> UniProt evidence codes
     extracellular: tuple = (0, 0)
 
     def domain_of(self, pos: int) -> str:
@@ -69,6 +70,7 @@ def load_protein(cfg) -> ProteinInfo:
                 info.disulfide_pairs.append((s, e))
         elif t == "Glycosylation" and "N-linked" in d:
             info.glyco_sites.add(_loc(f)[0])
+            info.glyco_evidence[_loc(f)[0]] = ",".join(e.get("evidenceCode", "") for e in f.get("evidences", []))
     for n in sorted(propellers):
         start = propellers[n][0]
         end = egfs[n][1] if n in egfs else propellers[n][1]
@@ -102,3 +104,24 @@ def glyco_change(info: ProteinInfo, pos: int, alt: str) -> tuple[int, int]:
     loss = int(any(n in info.glyco_sites for n in before - after))
     gain = int(any(info.is_extracellular(n) for n in after - before))
     return loss, gain
+
+
+def deletion_glyco_change(info: ProteinInfo, removed: set) -> tuple[list, list]:
+    """N-x-S/T motifs lost and gained at the junction that an in-frame deletion creates.
+
+    A kept Asn loses its motif when the residues after it are replaced by those after the
+    deleted block. Positions are in wild-type numbering; each lost motif is returned with
+    its wild-type and variant tripeptides.
+    """
+    seq = info.sequence
+    keep = [p for p in range(1, len(seq) + 1) if p not in removed]
+    var = "".join(seq[p - 1] for p in keep)
+    to_wt = dict(enumerate(keep, start=1))
+    to_var = {p: i for i, p in to_wt.items()}
+    before, after = sequon_positions(seq), {to_wt[n] for n in sequon_positions(var)}
+    lost = [{"asn": n, "annotated_site": n in info.glyco_sites,
+             "uniprot_evidence": info.glyco_evidence.get(n, ""),
+             "motif_wild_type": seq[n - 1:n + 2],
+             "motif_variant": var[to_var[n] - 1:to_var[n] + 2]}
+            for n in sorted(before - after) if n not in removed]
+    return lost, sorted(after - before)
