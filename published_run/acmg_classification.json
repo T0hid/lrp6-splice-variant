@@ -18,7 +18,7 @@
    "basis": "inputs/region_functional_evidence.csv"
   },
   {
-   "criterion": "region contacts a binding partner within 8 angstroms in an experimental structure",
+   "criterion": "additional check of this study, not part of the ClinGen definition: removed residues within 8 angstroms of a binding partner in an experimental structure",
    "met": false,
    "value": 0
   }

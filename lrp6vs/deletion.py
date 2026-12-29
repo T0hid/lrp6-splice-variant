@@ -358,7 +358,7 @@ def run(cfg, info, skipped_exon: int = 5) -> dict:
     from .packing_pdb import module_packing_pdb
     pack_exp = module_packing_pdb(cfg, info, res)
     from .junction import junction_geometry
-    junc = junction_geometry(cfg, res)
+    junc = junction_geometry(cfg, info, res)
     cons_sc = conservation(cfg, info, res)
     build_models(cfg, info, res)
     summary = {"consequence": cons, "lost": lost, "profile": prof, "packing": pack,

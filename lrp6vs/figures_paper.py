@@ -397,19 +397,6 @@ def figure5(cfg):
                fontsize=5.8, color=INK2 if same else "#7a5210",
                fontweight="normal" if same else "bold")
     b.set_xticks([0, 2, 4, 6, 8, 10, 12])
-    summ = cls["sensitivity_summary"]
-    n_all = summ["n_scenarios"]
-    if summ["scenarios_with_another_classification"]:
-        o = summ["scenarios_with_another_classification"]
-        note = (f"{summ['n_same_classification_as_call']} of {n_all} scenarios: "
-                f"{cls['classification'].lower()};\n" +
-                "; ".join(f"{x['classification'].lower()} only with PVS1 {x['pvs1']} and PM2 {x['pm2']}"
-                          for x in o))
-    else:
-        note = f"all {n_all} scenarios: {cls['classification'].lower()}"
-    b.text(0.5, -0.20, note, transform=b.transAxes, ha="center", va="top", fontsize=6.6,
-           color=INK, fontweight="bold")
-
     out = cfg.results("figures", "Figure5_acmg.png")
     out.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out, bbox_inches="tight", facecolor="white")

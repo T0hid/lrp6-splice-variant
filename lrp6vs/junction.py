@@ -6,14 +6,17 @@ wild-type structures, which sets a lower bound on the rearrangement the variant
 protein must undergo: consecutive Ca atoms in a peptide chain sit about 3.8 A
 apart, so any larger separation has to be closed by moving the flanking domains.
 
-Measured in every PDB entry that resolves both flanking residues, so the result
-does not rest on one crystal form or on a prediction.
+Measured in every LRP6 chain that resolves both flanking residues, among the entries
+that model the removed block. Chains are aligned to UniProt O75581 first, because some
+entries number the chain from the start of the construct (4DG6, 5GJE) and a partner chain
+can carry the same residue numbers (WNT8 in 8CTG).
 """
 
 from __future__ import annotations
 
 import numpy as np
 
+from .structure import map_chain_to_uniprot
 from .utils import LOG, download_file, write_json
 
 RCSB = "https://files.rcsb.org/download/{}.pdb"
@@ -21,16 +24,17 @@ CA_STEP_A = 3.8          # consecutive Ca-Ca distance in a polypeptide
 EXTENDED_A = 3.5         # rise per residue in a fully extended chain
 
 
-def _chain_ca(chain):
-    out = {}
-    for r in chain:
-        if r.id[0] != " " or "CA" not in r:
-            continue
-        out[r.id[1]] = r["CA"].coord
-    return out
+def _chain_ca(chain, uniprot_seq: str) -> dict:
+    """UniProt position -> CA coordinate. Empty if the chain is not LRP6."""
+    from Bio.SeqUtils import seq1
+    residues = [r for r in chain if r.id[0] == " " and "CA" in r]
+    mapping = map_chain_to_uniprot("".join(seq1(r.get_resname()) for r in residues), uniprot_seq)
+    if not mapping:
+        return {}
+    return {mapping[i]: r["CA"].coord for i, r in enumerate(residues) if i in mapping}
 
 
-def junction_geometry(cfg, residues: list[int], entries: list[str] | None = None) -> dict:
+def junction_geometry(cfg, info, residues: list[int], entries: list[str] | None = None) -> dict:
     from Bio.PDB import PDBParser
 
     d0, d1 = min(residues), max(residues)
@@ -52,7 +56,7 @@ def junction_geometry(cfg, residues: list[int], entries: list[str] | None = None
             LOG.warning("junction geometry: %s unavailable (%s)", pdb_id, exc)
             continue
         for chain in st[0]:
-            ca = _chain_ca(chain)
+            ca = _chain_ca(chain, info.sequence)
             if left not in ca or right not in ca:
                 continue
             dist = float(np.linalg.norm(ca[left] - ca[right]))

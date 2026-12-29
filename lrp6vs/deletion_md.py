@@ -242,6 +242,15 @@ def hodges_lehmann(wt, de, alpha: float = 0.05) -> dict:
             "ci_high": float(diffs[m * n - 1 - k]), "ci_level": float(1 - 2 * cdf[k])}
 
 
+def supplementary_table(cfg, df: pd.DataFrame):
+    """Per-replica values for the supplement: rounded, without the run time."""
+    keep = ["system", "replica", "rmsd_mean", "rg_mean", "rmsf_mean", "contact_sasa_mean",
+            "native_contacts_retained", "n_native_contacts", "n_residues_compared", "n_frames"]
+    out = cfg.results("supplementary_md_per_replica.csv")
+    df[keep].round(2).to_csv(out, index=False, float_format="%.2f")
+    return out
+
+
 def stats(cfg) -> dict:
     """Per-metric shift with exact interval, Mann-Whitney p, and between-replica
     spread (SD ratio, Brown-Forsythe test), from the saved per-replica table."""
@@ -273,6 +282,7 @@ def stats(cfg) -> dict:
                                           abs(round(row["del_mean"], 3) - s["DEL_mean"]) < 1e-3)
         out["metrics"][metric] = row
     write_json(out, cfg.results("deletion_md_stats.json"))
+    supplementary_table(cfg, df)
     for k, r in out["metrics"].items():
         if "shift" in r:
             LOG.info("  %-26s shift %+.3f (%.1f%% CI %+.3f to %+.3f); MWU p=%.3f; SD ratio %.2f, "

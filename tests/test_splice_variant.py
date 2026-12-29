@@ -328,6 +328,48 @@ def test_partner_beyond_recorded_range_counts_as_assessed():
     assert "FZD" not in s["partners_not_resolved"]
 
 
+class _Residue(dict):
+    """The parts of a Bio.PDB residue that _chain_ca reads."""
+
+    def __init__(self, number, name):
+        from types import SimpleNamespace
+        super().__init__(CA=SimpleNamespace(coord=float(number)))
+        self.id, self.name = (" ", number, " "), name
+
+    def get_resname(self):
+        return self.name
+
+
+def test_flanking_distance_reads_uniprot_numbers_and_lrp6_only():
+    """4DG6 and 5GJE number the chain from the construct; WNT8 in 8CTG has residues 281 and 326."""
+    from lrp6vs.junction import _chain_ca
+    uniprot = "MGAVLRSLLACSFCVLLRAAPLLLYANRRDLRLVDATNGK"
+    three = {"P": "PRO", "L": "LEU", "Y": "TYR", "A": "ALA", "N": "ASN", "R": "ARG", "D": "ASP"}
+    construct = [_Residue(i + 1, three[c]) for i, c in enumerate(uniprot[20:32])]
+    ca = _chain_ca(construct, uniprot)
+    assert sorted(ca) == list(range(21, 33))
+    assert ca[21] == 1.0
+    partner = [_Residue(i + 1, "LYS") for i in range(40)]
+    assert _chain_ca(partner, uniprot) == {}
+
+
+def test_published_flanking_distance():
+    j = published("deletion_junction_geometry.json")
+    assert (j["n_chains_measured"], j["n_entries_measured"]) == (8, 6)
+    assert [r["chain"] for r in j["per_chain"] if r["pdb"] == "8CTG"] == ["C"]
+    assert (j["ca_distance_median_a"], j["ca_distance_min_a"], j["ca_distance_max_a"]) == (34.2, 33.85, 34.98)
+    assert published("deletion_summary.json")["junction_geometry"] == j
+
+
+def test_supplementary_md_table_matches_the_runs():
+    import pandas as pd
+    full = pd.read_csv(PUBLISHED / "deletion_md_runs.csv")
+    supp = pd.read_csv(PUBLISHED / "supplementary_md_per_replica.csv")
+    assert "seconds" not in supp.columns
+    assert len(supp) == len(full) == 10
+    assert ((supp.rmsd_mean - full.rmsd_mean).abs() <= 0.00501).all()
+
+
 def test_in_frame_skip_has_no_nmd():
     from lrp6vs.deletion import _nmd
     import pandas as pd

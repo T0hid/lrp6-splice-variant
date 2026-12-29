@@ -1,5 +1,24 @@
 # Changes
 
+## 30 December 2026, distance between the residues that the deletion joins
+
+- `lrp6vs/junction.py`: every chain is aligned to UniProt O75581 before residues 281 and 326 are
+  read. Before, the residue numbers of the PDB file were used as they stand, which measured the
+  wrong residues in 4DG6 and 5GJE (numbered from the start of the construct, 19 lower) and took
+  chain B of 8CTG, which is WNT8. The result is now 8 chains in 6 entries, median 34.2 Å, range
+  33.9 to 35.0 Å (before: 9 chains, median 34.1 Å, range 22.8 to 35.0 Å).
+- `lrp6vs/deletion_md.py`: `supplementary_md_per_replica.csv` (new) holds the per-replica values
+  rounded to two decimals, without the run time.
+- `lrp6vs/acmg.py`: the 8 angstrom contact check is labelled as an additional check of this study,
+  because it is not part of the ClinGen definition of a critical region. No point or class changed.
+- `lrp6vs/figures_paper.py`, `lrp6vs/figure6_struct.py`: the summary text printed inside Figures 5
+  and 6 is removed, and the colour key of Figure 6 no longer gives the number of contacts.
+- Stages re-run: `deletion`, `mdstats`, `acmg`, `figures` (5 and 6) and `report`. A fresh download
+  gave the same `deletion` outputs except the distance above and phyloP, where dbNSFP now returns
+  fewer records at 7 residues outside the module; the rounded values are the same (5.56 and 5.70,
+  p = 0.88) and the saved phyloP outputs are kept.
+- `tests/`: 3 new tests.
+
 ## 15 December 2026, paper title
 
 - `README.md`, `CITATION.cff`: the paper's new title, "Splice variant interpretation in LRP6-associated tooth agenesis". No code or output changed.

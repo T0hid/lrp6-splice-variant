@@ -35,11 +35,12 @@ Settings are in `config.yaml`.
 
 ## Results
 
-The outputs used in the paper are in `published_run/`.
+The outputs used in the paper are in `published_run/`. File names keep the numbers of the code: `Figure6_structure` is Figure 4 of the paper, `Figure4_region_evidence` is Supplementary Figure S1 and `Figure7_md` is Supplementary Figure S2. `acmg_evidence.csv` is Supplementary Table S1 and `supplementary_md_per_replica.csv` is Supplementary Table S4.
 
 - Skipping exon 5 removes 132 nucleotides in frame. The predicted protein, p.(Ala282_Asp325del), lacks the complete EGF-like 1 module and its three disulfide bonds (2.73% of the protein). At the new junction, Asn281 loses its N-glycosylation motif (NAT becomes NGA).
 - The variant is absent from gnomAD v4; mean depth at the site is 32x in exomes and genomes.
 - No removed residue lies within 8 Å of any assessable binding partner. The nearest is sclerostin, at 19.1 Å.
+- The two residues that the deletion joins, 281 and 326, are a median of 34.2 Å apart (33.9 to 35.0 Å) in the eight LRP6 chains, from six PDB entries, that resolve both.
 - In 10 ns simulations, propeller 1 keeps its fold without the module (RMSD shift -0.06 Å, 96.8% CI -0.36 to +0.28).
 - ClinVar (queried 14 December 2026) holds no pathogenic or likely pathogenic non-truncating variant in exon 5.
 - Two published experiments bear on the module and are listed in `inputs/region_functional_evidence.csv`, each with the judgement of whether it proves a critical role and the reason. Neither is judged to.

@@ -348,13 +348,13 @@
    281,
    326
   ],
-  "n_chains_measured": 9,
+  "n_chains_measured": 8,
   "n_entries_measured": 6,
-  "ca_distance_min_a": 22.83,
-  "ca_distance_median_a": 34.14,
+  "ca_distance_min_a": 33.85,
+  "ca_distance_median_a": 34.2,
   "ca_distance_max_a": 34.98,
   "bonded_ca_distance_a": 3.8,
-  "gap_to_close_a": 30.34,
+  "gap_to_close_a": 30.4,
   "residues_needed_to_span_median": 10,
   "residues_removed": 44,
   "per_chain": [
@@ -371,12 +371,12 @@
    {
     "pdb": "4DG6",
     "chain": "A",
-    "ca_distance_a": 23.92
+    "ca_distance_a": 33.85
    },
    {
     "pdb": "5GJE",
     "chain": "A",
-    "ca_distance_a": 23.92
+    "ca_distance_a": 33.85
    },
    {
     "pdb": "6L6R",
@@ -387,11 +387,6 @@
     "pdb": "6L6R",
     "chain": "B",
     "ca_distance_a": 34.98
-   },
-   {
-    "pdb": "8CTG",
-    "chain": "B",
-    "ca_distance_a": 22.83
    },
    {
     "pdb": "8CTG",

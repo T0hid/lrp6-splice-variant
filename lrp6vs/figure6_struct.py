@@ -170,9 +170,7 @@ def figure6(cfg, info):
     rows = [
         ("β-propeller 1", "grey", f"residues {p0}–{p1}"),
         ("EGF-like 1 module", "#ff8000", f"residues {d0}–{d1}, removed by the variant"),
-        ("propeller face it covers", "#228b22",
-         f"{pack['contacting_residues_in_rest']} residues, "
-         f"{pack['heavy_atom_contacts_within_4.5A']} heavy-atom contacts"),
+        ("propeller face it covers", "#228b22", f"{pack['contacting_residues_in_rest']} residues"),
         ("PE2 and flanking residues", "#6ca6dc", f"residues {e0}–{e1}, to the end of the chain"),
         ("disulfide bonds", "#e6c200", bonds),
     ]
@@ -185,20 +183,6 @@ def figure6(cfg, info):
         axt.text(0.075, y - 0.068, desc, transform=axt.transAxes, fontsize=7.0,
                  color=INK2, va="center")
         y -= 0.121
-
-    axt.text(0.015, y - 0.01,
-             f"The module buries {pack['buried_surface_area_a2']:.0f} Å², "
-             f"{pack['fraction_of_module_surface_buried']:.1%} of its own surface, against\n"
-             "the propeller. All six cysteines are removed together, so no unpaired\n"
-             f"cysteine is left behind. Removing it joins residue {d0 - 1} directly to\n"
-             f"Gly{d1 + 1}, deleting a {cons['n_residues_lost']}-residue spacer from between two\n"
-             "domains that pack across a conserved inter-pair interface.",
-             transform=axt.transAxes, fontsize=7.0, color=INK, va="top", linespacing=1.5)
-
-    fig.text(0.5, 0.005,
-             f"Crystal structure of the LRP6 E1E2 fragment, PDB {PDB_ID} chain {CHAIN}; "
-             "same camera in a and b.",
-             ha="center", fontsize=6.8, color=INK2, style="italic")
 
     dest = figs / "Figure6_structure.png"
     fig.savefig(dest, dpi=300, facecolor="white", bbox_inches="tight")

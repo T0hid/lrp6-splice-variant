@@ -124,7 +124,8 @@ def critical_region_evidence(cfg) -> dict:
          "met": n_proving > 0, "value": n_proving,
          "studies_reported": n_reported, "studies_with_abnormal_result": n_abnormal,
          "basis": "inputs/region_functional_evidence.csv"},
-        {"criterion": "region contacts a binding partner within 8 angstroms in an experimental structure",
+        {"criterion": "additional check of this study, not part of the ClinGen definition: removed residues "
+                      "within 8 angstroms of a binding partner in an experimental structure",
          "met": n_contact > 0, "value": n_contact},
     ]
     studies = [{k: r[k] for k in ("evidence_id", "level", "protein", "subject", "assay", "result",
